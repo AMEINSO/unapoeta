@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en" class="notranslate" translate="no">
+  <head>
+    <meta
+      name="description"
+      content="Judging poetry translation, human and AI: softmax, benchmarks and a 10-minute translation activity."
+    />
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="google" content="notranslate" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>JUDGING POETRY | Workshop</title>
+    <script defer="defer" src="./app.js"></script>
+    <script defer="defer" src="./workshop.js"></script>
+    <link href="./main.css" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="loaderContainer">
+      <span class="progress progress--number"></span>
+      <span class="progress progress--button">EXPLORE</span>
+    </div>
+    <div class="cursor cursor--main">
+      <div class="octagon"></div>
+      <span class="cursorLoader"></span>
+    </div>
+    <div class="cursor cursor--indication">
+      <span>CLICK &HOLD</span>
+    </div>
+    <div class="cursor cursor--follower">
+      <div class="octagon"></div>
+    </div>
+    <div class="cursor cursor--dot"></div>
+    <div class="rotateMobileIndication">
+      <span>PLEASE TURN YOUR SCREEN</span>
+    </div>
+    <div class="hamburgerWrapper">
+      <span class="lineContainer lineContainer--1">
+        <span class="line line--1"></span>
+        <span class="line line--2"></span>
+      </span>
+      <span class="lineContainer lineContainer--2">
+        <span class="line line--1"></span>
+        <span class="line line--2"></span>
+      </span>
+      <span class="lineContainer lineContainer--3">
+        <span class="line line--1"></span>
+        <span class="line line--2"></span>
+      </span>
+      <span class="lineContainer lineContainer--4">
+        <span class="line line--1"></span>
+        <span class="line line--2"></span>
+      </span>
+    </div>
+    <div class="menuReveal">
+      <div class="linkWrapper linkWrapper--1">
+        <li class="media media--0">MATERIALS</li>
+        <li class="media media--thoma">GROUPS OF FOUR OR FIVE</li>
+        <li class="media media--thoma">PEN, PAPER, ONE SCREEN</li>
+        <li class="media media--thoma">10 MINUTES FOR 3 TASKS</li>
+      </div>
+      <div class="linkWrapper linkWrapper--2">
+        <li class="link link--home">
+          <a class="main">START</a>
+          <a class="mask mask--home" data-splitting="chars">START</a>
+        </li>
+        <li class="link link--about">
+          <a class="main">OVERVIEW</a>
+          <a class="mask mask--about" data-splitting="chars">OVERVIEW</a>
+        </li>
+        <li class="link link--work">
+          <a class="main">BENCHMARKS</a>
+          <a class="mask mask--work" data-splitting="chars">BENCHMARKS</a>
+        </li>
+        <li class="link link--showreel">
+          <a class="main">ACTIVITY</a>
+          <a class="mask mask--showreel" data-splitting="chars">ACTIVITY</a>
+        </li>
+      </div>
+    </div>
+    <span class="homeLink homeLink--about">OVERVIEW</span>
+    <span class="homeLink homeLink--work">BENCHMARKS</span>
+    <span class="homeLink homeLink--showreel">ACTIVITY</span>
+    <div id="app">
+      <section class="container container--home">
+        <div class="titleWrapper">
+          <span class="subtitle subtitle--1">WORKSHOP PLAN</span>
+          <span class="title title--1">JUDGING</span>
+          <span class="title title--2">POETRY</span>
+          <span class="subtitle subtitle--2">TRANSLATION, HUMAN AND AI</span>
+        </div>
+      </section>
+
+      <!-- ============ PAGE 1: OVERVIEW ============ -->
+      <section class="container container--about" data-scroll-section>
+        <span class="title title--hey">OVERVIEW</span>
+        <div class="aboutWrapper aboutWrapper--1">
+          <span class="scrollIndication scrollIndication--1">SCROLL DOWN</span>
+          <span class="scrollIndication scrollIndication--2">SCROLL DOWN</span>
+          <div class="heySection">
+            <span>HOW A MODEL</span>
+            <span>CHOOSES A WORD</span>
+            <span>Q &middot; K &middot; V + SOFTMAX</span>
+          </div>
+        </div>
+        <span class="title title--about"></span>
+        <div class="aboutWrapper aboutWrapper--2">
+          <div class="aboutSection">
+            <p>
+              A translation model writes one word at a time. At each step, it
+              looks at the words so far and at every word it can choose next.
+            </p>
+            <p>
+              It scores each match with a query (Q) and a key (K). Softmax turns
+              the scores into probabilities that add to 1. Then the model picks
+              one word using those probabilities.
+            </p>
+          </div>
+          <img />
+        </div>
+
+        <div class="softmaxBlock">
+          <div class="softmaxHead">
+            <div class="softmaxKicker">3D VISUALIZATION &middot; EXAMPLE VALUES</div>
+            <div class="softmaxTitle">Q &middot; K &middot; V</div>
+          </div>
+          <div class="softmaxStage">
+            <div class="softmaxCanvasWrap">
+              <canvas id="softmaxCanvas"></canvas>
+              <div class="softmaxHint">DRAG TO ROTATE</div>
+            </div>
+            <div class="softmaxPanel">
+              <div class="softmaxExample">
+                SOURCE: &#1585;&#1571;&#1610;&#1578; &#1575;&#1604;&#1602;&#1605;&#1585;
+                &mdash; &ldquo;I saw the moon&rdquo;
+              </div>
+              <div class="softmaxStep">
+                <div class="softmaxStepNo">1</div>
+                <div>
+                  <div class="softmaxStepTitle">SCORE &mdash; Q &middot; K</div>
+                  <div class="softmaxStepText">
+                    Q is the context so far: &ldquo;I saw the ___&rdquo;. Each K
+                    is a word the model can pick. Q &middot; K gives a score.
+                    &ldquo;moon&rdquo; has the highest score.
+                  </div>
+                </div>
+              </div>
+              <div class="softmaxStep">
+                <div class="softmaxStepNo">2</div>
+                <div>
+                  <div class="softmaxStepTitle">SOFTMAX &mdash; SCORES TO CHANCE</div>
+                  <div class="softmaxStepText">
+                    Softmax makes each score positive and divides it by the sum
+                    of all scores. The results are probabilities that add to 1.
+                  </div>
+                </div>
+              </div>
+              <div class="softmaxStep">
+                <div class="softmaxStepNo">3</div>
+                <div>
+                  <div class="softmaxStepTitle">PICK &mdash; ONE WORD</div>
+                  <div class="softmaxStepText">
+                    The model picks one word by chance, weighted by the
+                    probability. Here it picks &ldquo;moon&rdquo; (62%). A weak
+                    word still has a small chance.
+                  </div>
+                </div>
+              </div>
+              <div class="softmaxStep">
+                <div class="softmaxStepNo">4</div>
+                <div>
+                  <div class="softmaxStepTitle">VALUE &mdash; ADD AND REPEAT</div>
+                  <div class="softmaxStepText">
+                    The value (V) of the chosen word joins the sentence: &ldquo;I
+                    saw the moon&rdquo;. Then the loop starts again for the next
+                    word.
+                  </div>
+                </div>
+              </div>
+              <div class="softmaxFormula">
+                softmax(score) = e^score &divide; &Sigma; e^score
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <span class="title title--course"></span>
+        <div class="aboutWrapper aboutWrapper--3">
+          <div class="courseSection courseSection--1">
+            <p>
+              HOW IT APPLIES TO TRANSLATION &mdash; A translator reads the whole
+              verse and weighs it. A model predicts the next word, then the
+              next.
+            </p>
+            <p>Each pick changes the next step. A small error early can grow.</p>
+            <p>
+              So AI output can be fluent and still miss the image, the joke or
+              the rhythm.
+            </p>
+          </div>
+          <div class="courseSection courseSection--2">
+            <p>
+              EXAMPLE &mdash; &#1585;&#1571;&#1610;&#1578; &#1575;&#1604;&#1602;&#1605;&#1585;
+              &rarr; &ldquo;I saw the moon&rdquo;. After &ldquo;I saw the&rdquo;,
+              &ldquo;moon&rdquo; has the top probability. &ldquo;light&rdquo; and
+              &ldquo;night&rdquo; keep a small chance. A different pick gives a
+              weaker line.
+            </p>
+          </div>
+          <div class="courseSection courseSection--3">
+            <p>
+              WHY AI IS NOT FULLY ACCEPTABLE &mdash; A model picks the most
+              likely word, not the best word.
+            </p>
+            <p>
+              It can keep the meaning and lose the image, the punchline or the
+              beat of a song.
+            </p>
+            <p>
+              It does not know the purpose of the text or who will read it. The
+              probabilities do not tell us if the line is good.
+            </p>
+            <p>
+              That is why a person must judge the result with a clear
+              benchmark.
+            </p>
+          </div>
+        </div>
+
+        <span class="title title--skills"></span>
+        <div class="aboutWrapper aboutWrapper--4">
+          <div class="skillsSection skillsSection--1">
+            <span>SOURCES</span>
+            <li>
+              Vaswani, A., et al. (2017). Attention is all you need. NeurIPS.
+              https://arxiv.org/abs/1706.03762
+            </li>
+            <li>
+              Blunt, A., &amp; Blunt, W. S. (1903). The seven golden odes of
+              pagan Arabia. Chiswick Press.
+            </li>
+            <li>
+              Papineni, K., et al. (2002). BLEU.
+              https://doi.org/10.3115/1073083.1073135
+            </li>
+            <li>
+              Kocmi, T., &amp; Federmann, C. (2023). GEMBA-MQM.
+              https://doi.org/10.18653/v1/2023.wmt-1.64
+            </li>
+          </div>
+          <div class="skillsSection skillsSection--2">
+            <span>KEY TERMS</span>
+            <li>TOKEN &mdash; a word or part of a word.</li>
+            <li>QUERY (Q) &mdash; what the model looks for now.</li>
+            <li>KEY (K) &mdash; a label for each word it can pick.</li>
+            <li>VALUE (V) &mdash; the meaning that word carries.</li>
+            <li>SOFTMAX &mdash; turns scores into chance that adds to 1.</li>
+          </div>
+          <div class="skillsSection skillsSection--3">
+            <span>BEFORE THE WORKSHOP</span>
+            <li>Test the timer and the ringtone on the room speakers.</li>
+            <li>Play the clip and the song once, from the start.</li>
+            <li>Make groups of four or five. Each group needs one screen.</li>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PAGE 2: BENCHMARKS ============ -->
+      <section class="container container--work" data-scroll-section>
+        <div class="projectWrapper projectWrapper--1 skewElem">
+          <span class="projectName">
+            JOKES<span class="mask mask--1" data-splitting="chars">JOKES</span>
+          </span>
+          <span class="projectCat">BENCHMARK 1 &middot; WORDPLAY</span>
+        </div>
+        <div class="projectWrapper projectWrapper--2 skewElem">
+          <span class="projectName">
+            POETRY<span class="mask mask--2" data-splitting="chars">POETRY</span>
+          </span>
+          <span class="projectCat">BENCHMARK 2 &middot; IMAGE &amp; RHYTHM</span>
+        </div>
+        <div class="projectWrapper projectWrapper--3 skewElem">
+          <span class="projectName">
+            SONGS<span class="mask mask--3" data-splitting="chars">SONGS</span>
+          </span>
+          <span class="projectCat">BENCHMARK 3 &middot; LYRIC &amp; MELODY</span>
+        </div>
+        <div class="projectWrapper projectWrapper--4 skewElem">
+          <span class="projectName">
+            AUTOMATIC METRICS<span class="mask mask--4" data-splitting="chars"
+              >AUTOMATIC METRICS</span
+            >
+          </span>
+          <span class="projectCat">BENCHMARK 4 &middot; BLEU &middot; BERTSCORE &middot; COMET</span>
+        </div>
+        <div class="projectWrapper projectWrapper--5 skewElem">
+          <span class="projectName">
+            HUMAN JUDGES<span class="mask mask--5" data-splitting="chars"
+              >HUMAN JUDGES</span
+            >
+          </span>
+          <span class="projectCat">BENCHMARK 5 &middot; MQM &middot; ESA &middot; LLM</span>
+        </div>
+        <div class="projectWrapper projectWrapper--6 skewElem">
+          <span class="projectName">
+            THE SCORECARD<span class="mask mask--6" data-splitting="chars"
+              >THE SCORECARD</span
+            >
+          </span>
+          <span class="projectCat">BENCHMARK 6 &middot; WEIGHT &times; SCORE &divide; 5</span>
+        </div>
+      </section>
+      <div class="workRevealContainer">
+        <span class="title title--1"></span>
+        <div class="titleProject">
+          <span class="title title--2"></span>
+        </div>
+        <div class="workRevealWrapper">
+          <div class="section section--1">
+            <p></p>
+          </div>
+          <div class="section section--2">
+            <img />
+          </div>
+        </div>
+        <div class="linkProject"></div>
+      </div>
+      <div class="workRevealMask"></div>
+    </div>
+
+    <!-- ============ PAGE 3: ACTIVITY ============ -->
+    <div class="showreelRevealContainer">
+      <video poster="./textures/img/reveal.jpg" playsinline></video>
+      <div class="activityOverlay">
+        <div class="actBar">
+          <div class="actBarTitle">ACTIVITY &middot; 3 TASKS &middot; 10 MINUTES</div>
+          <div class="actTimerGroup">
+            <div class="actTimer" id="actTimer">10:00</div>
+            <button class="actBtn actBtn--start" id="actStart" type="button">START</button>
+            <button class="actBtn" id="actReset" type="button">RESET</button>
+          </div>
+          <button class="actBtn actClose" type="button">CLOSE</button>
+        </div>
+
+        <div class="actBody">
+          <div class="actIntro">
+            <div class="actKicker">GROUP TASK</div>
+            <div class="actBig">TRANSLATE<br />ALL THREE</div>
+            <div class="actLead">
+              Work in groups of four or five. Watch, read and listen. Then
+              write one translation for each task. You have 10 minutes for all
+              three. Press START when you begin. The timer rings at zero.
+            </div>
+            <div class="actScroll">SCROLL DOWN</div>
+          </div>
+
+          <section class="actSection">
+            <div class="actSectionHead">
+              <div class="actNo">01</div>
+              <div>
+                <div class="actKicker">CLIP &middot; SUBTITLES</div>
+                <div class="actTitle">A JOE CLIP</div>
+              </div>
+            </div>
+            <div class="actMedia">
+              <video
+                class="actVideo"
+                id="actClip"
+                poster="./textures/img/actClip.jpg"
+                controls
+                playsinline
+                preload="metadata"
+              >
+                <source src="./textures/media/joe.mp4" type="video/mp4" />
+                <track
+                  kind="subtitles"
+                  src="./textures/media/joe.vtt"
+                  srclang="en"
+                  label="English"
+                  default
+                />
+              </video>
+              <div class="actMissing" id="clipMissing">
+                ADD CLIP: textures/media/joe.mp4
+              </div>
+            </div>
+            <div class="actSubtitles">
+              <div class="actSubtitlesLabel">
+                SUBTITLES &middot; SAMPLE (REPLACE WITH YOURS)
+              </div>
+              <div class="actSubLine">
+                &ldquo;So I asked him: translate this joke for me.&rdquo;
+              </div>
+              <div class="actSubLine">
+                &ldquo;He said: a joke is not a word. A joke is a timing.&rdquo;
+              </div>
+              <div class="actSubLine">
+                &ldquo;[Laughter] And the timing is the first thing you lose.&rdquo;
+              </div>
+            </div>
+            <div class="actTask">
+              TASK 01 &mdash; TRANSLATE THE CLIP. KEEP THE JOKE, NOT ONLY THE
+              WORDS.
+            </div>
+          </section>
+
+          <section class="actSection">
+            <div class="actSectionHead">
+              <div class="actNo">02</div>
+              <div>
+                <div class="actKicker">POEM &middot; TWO VERSES</div>
+                <div class="actTitle">A VERSE FROM A POEM</div>
+              </div>
+            </div>
+            <div class="actPoem">
+              <div class="actPoemBy">
+                IMRU&rsquo; AL-QAIS &middot; MU&rsquo;ALLAQA
+              </div>
+              <div class="actPoemAr" dir="rtl" lang="ar">
+                أَصَاحِ تَرَى بَرْقًا أُرِيكَ وَمِيضَهُ
+              </div>
+              <div class="actPoemAr" dir="rtl" lang="ar">
+                كَلَمْعِ الْيَدَيْنِ فِي حَبِيٍّ مُكَلَّلِ
+              </div>
+              <div class="actPoemAr" dir="rtl" lang="ar">
+                يُضِيءُ سَنَاهُ أَوْ مَصَابِيحُ رَاهِبٍ
+              </div>
+              <div class="actPoemAr" dir="rtl" lang="ar">
+                أَمَالَ السَّلِيطَ بِالذُّبَالِ الْمُفَتَّلِ
+              </div>
+              <div class="actPoemGloss">
+                Friend, do you see the lightning? Let me show you its flash,
+                like the movement of two hands in piled and crowned cloud. Its
+                glow shines &mdash; or is it a monk&rsquo;s lamps, oil tipped
+                over twisted wicks?
+              </div>
+            </div>
+            <div class="actTask">
+              TASK 02 &mdash; TRANSLATE THE VERSES. KEEP THE IMAGE, THE SOUND AND
+              THE MOOD.
+            </div>
+          </section>
+
+          <section class="actSection">
+            <div class="actSectionHead">
+              <div class="actNo">03</div>
+              <div>
+                <div class="actKicker">SONG &middot; ARABIC LYRICS</div>
+                <div class="actTitle">JULIA BOROS</div>
+              </div>
+            </div>
+            <div class="actMedia">
+              <img src="./textures/img/actSong.jpg" alt="Julia Boros live at Atlantic" />
+              <div class="actMissing" id="songMissing">
+                ADD SONG: textures/media/julia-boros.mp3
+              </div>
+            </div>
+            <div class="actAudioRow">
+              <div class="actAudioLabel">JULIA BOROS &middot; LIVE AT ATLANTIC</div>
+              <audio
+                class="actAudio"
+                id="actSong"
+                controls
+                preload="metadata"
+              >
+                <source src="./textures/media/julia-boros.mp3" type="audio/mpeg" />
+              </audio>
+            </div>
+            <div class="actLyrics">
+              <div class="actLyricPair">
+                <div class="actLyricAr" dir="rtl" lang="ar">يا بحر خذني معك</div>
+                <div class="actLyricEn">O sea, take me with you</div>
+              </div>
+              <div class="actLyricPair">
+                <div class="actLyricAr" dir="rtl" lang="ar">الليل طويل وأنا هنا</div>
+                <div class="actLyricEn">The night is long and I am here</div>
+              </div>
+              <div class="actLyricPair">
+                <div class="actLyricAr" dir="rtl" lang="ar">صوتك يبقى في الصدى</div>
+                <div class="actLyricEn">Your voice stays in the echo</div>
+              </div>
+              <div class="actLyricPair">
+                <div class="actLyricAr" dir="rtl" lang="ar">غني معي حتى الصباح</div>
+                <div class="actLyricEn">Sing with me until morning</div>
+              </div>
+            </div>
+            <div class="actTask">
+              TASK 03 &mdash; TRANSLATE THE LYRICS SO THEY CAN STILL BE SUNG.
+              KEEP THE BEAT AND THE FEELING.
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <div class="musicWrapper">
+      <canvas class="canvas--music" style="width: 50px; height: 25px"></canvas>
+    </div>
+    <canvas class="canvas canvas--main"></canvas>
+    <canvas class="canvas canvas--noise"></canvas>
+  </body>
+</html>
