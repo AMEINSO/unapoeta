@@ -16,10 +16,16 @@
       ly = 0,
       seen = false,
       t0 = performance.now(),
-      lastStep = -1;
+      lastStep = -1,
+      hoverWord = -1,
+      pickWord = -1,
+      moved = false,
+      downX = 0,
+      downY = 0,
+      hits = [];
     var steps = document.querySelectorAll(".softmaxStep");
     var Qc = "#8fd3ff",
-      Kc = "#d8d8d8",
+      Kc = "#e4eaee",
       Vc = "#ffd166",
       Hi = "#ffffff";
     var O = [0, 0, 0];
@@ -91,14 +97,31 @@
       ctx.fill();
       ctx.globalAlpha = 1;
     }
-    function label(text, x, y, color, alpha, size, align) {
+    function label(text, x, y, color, alpha, size, align, weight) {
       ctx.globalAlpha = alpha;
       ctx.fillStyle = color;
-      ctx.font = Math.round(size) + "px Arial, Helvetica, sans-serif";
+      ctx.font =
+        (weight || 500) +
+        " " +
+        Math.round(size) +
+        "px Arial, Helvetica, sans-serif";
       ctx.textAlign = align || "left";
       ctx.textBaseline = "middle";
       ctx.fillText(text, x, y);
       ctx.globalAlpha = 1;
+    }
+    function hitAt(x, y) {
+      for (var i = hits.length - 1; i >= 0; i--) {
+        var r = hits[i];
+        if (x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h) {
+          return r.i;
+        }
+      }
+      return -1;
+    }
+    function canvasPos(e) {
+      var b = cv.getBoundingClientRect();
+      return { x: e.clientX - b.left, y: e.clientY - b.top };
     }
 
     function draw(now) {
@@ -126,16 +149,55 @@
       var pSoft = ease((phase - 0.24) / 0.14);
       var pPick = ease((phase - 0.48) / 0.12);
       var pVal = ease((phase - 0.68) / 0.16);
-      var base = Math.max(10, W * 0.0155);
+      var base = Math.max(12, W * 0.02);
+      hits.length = 0;
 
       var o = proj(O);
       var qp = proj(Q);
-      var ks = words.map(function (d) {
+      var ks = words.map(function (d, wi) {
         return {
           d: d,
+          i: wi,
           k: proj(d.k),
           v: proj([d.k[0], d.k[1] + (0.15 + d.p * 1.15) * pVal, d.k[2]])
         };
+      });
+
+      var axes = [
+        { direction: [1, 0, 0], length: 4 },
+        { direction: [0, 1, 0], length: 4 },
+        { direction: [0, 0, 1], length: 4 }
+      ];
+      axes.forEach(function (axis) {
+        var end = axis.direction.map(function (value) {
+          return value * axis.length;
+        });
+        var start = end.map(function (value) {
+          return -value;
+        });
+        var a = proj(start);
+        var b = proj(end);
+        var dx = b.x - a.x;
+        var dy = b.y - a.y;
+        var length = Math.sqrt(dx * dx + dy * dy);
+        var tickX = (-dy / length) * 4;
+        var tickY = (dx / length) * 4;
+
+        seg(a, b, 1.4, Kc, 0.88);
+        [-3, -2, -1, 1, 2, 3].forEach(function (step) {
+          var point = proj(
+            axis.direction.map(function (value) {
+              return value * step;
+            })
+          );
+          seg(
+            { x: point.x - tickX, y: point.y - tickY },
+            { x: point.x + tickX, y: point.y + tickY },
+            1.2,
+            Kc,
+            0.92
+          );
+        });
       });
 
       // K arrows and attention lines (far to near)
@@ -145,26 +207,48 @@
           return a.k.z - b.k.z;
         })
         .forEach(function (n) {
-          var chosen = n.d.w === "moon";
+          var chosen = n.i === 0;
           var isPick = chosen && pPick > 0;
-          var alphaK = step >= 2 ? (chosen ? 1 : 0.35) : 0.88;
+          var hot = n.i === hoverWord || n.i === pickWord;
+          var bright = isPick || hot;
+          var alphaK = step >= 2 ? (bright ? 1 : 0.55) : 0.88;
+          var nodeColor = isPick ? Hi : hot ? Qc : Kc;
           seg(
             qp,
             n.k,
-            0.6 + n.d.p * 5.5 * pSoft,
-            isPick ? Hi : Kc,
-            (0.22 + 0.78 * pScore) * alphaK
+            0.6 + n.d.p * 5.5 * pSoft + (hot ? 1.8 : 0),
+            nodeColor,
+            Math.min(1, (0.22 + 0.78 * pScore) * alphaK * (hot ? 1.4 : 1))
           );
-          seg(o, n.k, 1.6, isPick ? Hi : Kc, 0.9 * alphaK);
-          dot(n.k, Math.max(3.5, base * 0.42), isPick ? Hi : Kc, 0.95 * alphaK);
+          seg(o, n.k, hot ? 2.8 : 1.6, nodeColor, 0.95 * alphaK);
+          dot(
+            n.k,
+            Math.max(3.5, base * 0.42) * (hot ? 1.35 : 1),
+            nodeColor,
+            0.95 * alphaK
+          );
+          var txt = n.d.w + "  " + Math.round(n.d.p * 100) + "%";
+          var lsize = base * (hot ? 1.14 : 1.04);
+          var lx = n.k.x + base * 0.7;
+          var ly = n.k.y - base * 0.5;
           label(
-            n.d.w + "  " + Math.round(n.d.p * 100) + "%",
-            n.k.x + base * 0.7,
-            n.k.y - base * 0.5,
-            isPick ? Hi : Kc,
-            0.95 * alphaK,
-            base
+            txt,
+            lx,
+            ly,
+            isPick ? Hi : hot ? Qc : "#eef3f6",
+            bright ? 1 : 0.95 * alphaK,
+            lsize,
+            "left",
+            bright ? 700 : 500
           );
+          var tw = ctx.measureText(txt).width;
+          hits.push({
+            i: n.i,
+            x: lx - 8,
+            y: ly - lsize * 0.85,
+            w: tw + 16,
+            h: lsize * 1.7
+          });
           if (pVal > 0.01) {
             seg(
               n.k,
@@ -190,14 +274,25 @@
       // Q arrow from origin
       seg(o, qp, 2.4, Qc, 0.95);
       dot(qp, Math.max(4.5, base * 0.5), Qc, 1);
-      label("Q", qp.x + base * 0.75, qp.y - base * 1.0, Qc, 1, base * 1.3);
+      label(
+        "Q",
+        qp.x + base * 0.75,
+        qp.y - base * 1.0,
+        Qc,
+        1,
+        base * 1.3,
+        "left",
+        700
+      );
       label(
         '"I saw the ___"',
         qp.x + base * 0.75,
         qp.y + base * 1.25,
         Qc,
-        0.8,
-        base * 0.92
+        0.95,
+        base * 0.95,
+        "left",
+        500
       );
       dot(o, Math.max(2.5, base * 0.26), Kc, 0.75);
 
@@ -214,20 +309,24 @@
           bx,
           by - base * 1.15,
           Kc,
-          0.8 * pSoft,
-          base * 0.82
+          0.92 * pSoft,
+          base * 0.86,
+          "left",
+          600
         );
         for (var i = 0; i < rows; i++) {
           var d2 = words[i];
           var ch = d2.w === "moon";
+          var bh = i === hoverWord || i === pickWord;
           var y2 = by + i * rowH;
-          var a2 = (ch ? 1 : 0.68) * pSoft;
-          label(d2.w, bx, y2, ch ? Hi : Kc, a2, base * 0.82);
+          var a2 = (ch || bh ? 1 : 0.8) * pSoft;
+          var tc = ch ? Hi : bh ? Qc : Kc;
+          label(d2.w, bx, y2, tc, a2, base * 0.9, "left", bh || ch ? 700 : 500);
           ctx.globalAlpha = 0.22 * a2;
           ctx.fillStyle = "#ffffff";
           ctx.fillRect(barX, y2 - base * 0.28, maxW, base * 0.56);
           ctx.globalAlpha = a2;
-          ctx.fillStyle = ch ? Vc : "#8fa7b5";
+          ctx.fillStyle = ch ? Vc : bh ? Qc : "#8fa7b5";
           ctx.fillRect(
             barX,
             y2 - base * 0.28,
@@ -239,10 +338,19 @@
             Math.round(d2.p * 100 * pSoft) + "%",
             barX + maxW + base * 0.6,
             y2,
-            ch ? Hi : Kc,
+            ch ? Hi : bh ? Qc : Kc,
             a2,
-            base * 0.78
+            base * 0.86,
+            "left",
+            bh || ch ? 700 : 500
           );
+          hits.push({
+            i: i,
+            x: bx - 8,
+            y: y2 - rowH * 0.45,
+            w: maxW + base * 9,
+            h: rowH * 0.9
+          });
         }
       }
 
@@ -253,8 +361,10 @@
           W * 0.04,
           H * 0.075,
           Vc,
-          0.85 * pVal,
-          base * 0.85
+          0.95 * pVal,
+          base * 0.86,
+          "left",
+          600
         );
         label(
           "\u2192  I saw the moon",
@@ -262,29 +372,82 @@
           H * 0.075 + base * 2.1,
           Hi,
           pVal,
-          base * 1.55
+          base * 1.55,
+          "left",
+          700
         );
       }
     }
 
+    // Stop the template "hold to load the next page" timer on the canvas.
+    cv.addEventListener("mousedown", function (e) {
+      e.stopPropagation();
+    });
+    cv.addEventListener(
+      "touchstart",
+      function (e) {
+        e.stopPropagation();
+      },
+      { passive: true }
+    );
     cv.addEventListener("pointerdown", function (e) {
+      e.stopPropagation();
       drag = true;
+      moved = false;
+      downX = e.clientX;
+      downY = e.clientY;
       lx = e.clientX;
       ly = e.clientY;
+      hoverWord = -1;
+      cv.style.cursor = "grabbing";
       if (cv.setPointerCapture) cv.setPointerCapture(e.pointerId);
     });
     cv.addEventListener("pointermove", function (e) {
-      if (!drag) return;
-      yaw += (e.clientX - lx) * 0.008;
-      pitch = clamp(pitch + (e.clientY - ly) * 0.006, -0.75, 0.9);
-      lx = e.clientX;
-      ly = e.clientY;
+      if (drag) {
+        if (
+          Math.abs(e.clientX - downX) + Math.abs(e.clientY - downY) >
+          5
+        ) {
+          moved = true;
+        }
+        yaw += (e.clientX - lx) * 0.008;
+        pitch = clamp(pitch + (e.clientY - ly) * 0.006, -0.75, 0.9);
+        lx = e.clientX;
+        ly = e.clientY;
+        return;
+      }
+      var p = canvasPos(e);
+      var h = hitAt(p.x, p.y);
+      if (h !== hoverWord) hoverWord = h;
+      cv.style.cursor = h >= 0 ? "pointer" : "grab";
     });
-    function endDrag() {
+    function endDrag(e) {
+      if (drag && !moved && e && typeof e.clientX === "number") {
+        var p = canvasPos(e);
+        var h = hitAt(p.x, p.y);
+        if (h >= 0) {
+          pickWord = h === pickWord ? -1 : h;
+        } else {
+          pickWord = -1;
+        }
+        hoverWord = h;
+      }
       drag = false;
+      moved = false;
+      cv.style.cursor = hoverWord >= 0 ? "pointer" : "grab";
     }
     cv.addEventListener("pointerup", endDrag);
-    cv.addEventListener("pointercancel", endDrag);
+    cv.addEventListener("pointercancel", function () {
+      drag = false;
+      moved = false;
+      cv.style.cursor = "grab";
+    });
+    cv.addEventListener("pointerleave", function () {
+      if (!drag) {
+        hoverWord = -1;
+        cv.style.cursor = "grab";
+      }
+    });
 
     cv.__draw = draw;
     if ("IntersectionObserver" in window) {
@@ -299,7 +462,6 @@
       seen = true;
     }
     function frame(now) {
-      if (!drag) yaw += 0.0022;
       if (seen && cv.clientWidth > 0) draw(now);
       requestAnimationFrame(frame);
     }
@@ -320,6 +482,12 @@
       actx = null;
     var startBtn = document.getElementById("actStart");
     var resetBtn = document.getElementById("actReset");
+    var cards = document.querySelectorAll("[data-act-card]");
+    function flipCards(on) {
+      for (var i = 0; i < cards.length; i++) {
+        cards[i].classList[on ? "add" : "remove"]("is-flipped");
+      }
+    }
 
     function fmt(ms) {
       var s = Math.max(0, Math.ceil(ms / 1000));
@@ -398,6 +566,7 @@
         paint();
         setStartLabel();
         startRing();
+        flipCards(true);
         return;
       }
       paint();
@@ -412,7 +581,10 @@
         return;
       }
       stopRing();
-      if (left <= 0) left = TOTAL;
+      if (left <= 0) {
+        left = TOTAL;
+        flipCards(false);
+      }
       ensureCtx();
       endAt = Date.now() + left;
       running = true;
@@ -427,6 +599,7 @@
       running = false;
       left = TOTAL;
       endAt = 0;
+      flipCards(false);
       paint();
       setStartLabel();
     });
@@ -460,5 +633,4 @@
     });
   }
   watchMedia("actClip", "clipMissing");
-  watchMedia("actSong", "songMissing");
 })();

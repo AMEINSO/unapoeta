@@ -126,7 +126,7 @@
           <div class="softmaxStage">
             <div class="softmaxCanvasWrap">
               <canvas id="softmaxCanvas"></canvas>
-              <div class="softmaxHint">DRAG TO ROTATE</div>
+              <div class="softmaxHint">DRAG TO ROTATE &middot; CLICK A WORD</div>
             </div>
             <div class="softmaxPanel">
               <div class="softmaxExample">
@@ -268,45 +268,27 @@
       <section class="container container--work" data-scroll-section>
         <div class="projectWrapper projectWrapper--1 skewElem">
           <span class="projectName">
-            JOKES<span class="mask mask--1" data-splitting="chars">JOKES</span>
+            QUALITY METRICS<span class="mask mask--1" data-splitting="chars">QUALITY METRICS</span>
           </span>
-          <span class="projectCat">BENCHMARK 1 &middot; WORDPLAY</span>
+          <span class="projectCat">AUTOMATIC + HUMAN EVALUATION</span>
         </div>
         <div class="projectWrapper projectWrapper--2 skewElem">
           <span class="projectName">
-            POETRY<span class="mask mask--2" data-splitting="chars">POETRY</span>
+            JOKES<span class="mask mask--2" data-splitting="chars">JOKES</span>
           </span>
-          <span class="projectCat">BENCHMARK 2 &middot; IMAGE &amp; RHYTHM</span>
+          <span class="projectCat">WORDPLAY &middot; TIMING &middot; CULTURE</span>
         </div>
         <div class="projectWrapper projectWrapper--3 skewElem">
           <span class="projectName">
-            SONGS<span class="mask mask--3" data-splitting="chars">SONGS</span>
+            POETRY<span class="mask mask--3" data-splitting="chars">POETRY</span>
           </span>
-          <span class="projectCat">BENCHMARK 3 &middot; LYRIC &amp; MELODY</span>
+          <span class="projectCat">IMAGE &middot; VOICE &middot; RHYTHM</span>
         </div>
         <div class="projectWrapper projectWrapper--4 skewElem">
           <span class="projectName">
-            AUTOMATIC METRICS<span class="mask mask--4" data-splitting="chars"
-              >AUTOMATIC METRICS</span
-            >
+            SONGS<span class="mask mask--4" data-splitting="chars">SONGS</span>
           </span>
-          <span class="projectCat">BENCHMARK 4 &middot; BLEU &middot; BERTSCORE &middot; COMET</span>
-        </div>
-        <div class="projectWrapper projectWrapper--5 skewElem">
-          <span class="projectName">
-            HUMAN JUDGES<span class="mask mask--5" data-splitting="chars"
-              >HUMAN JUDGES</span
-            >
-          </span>
-          <span class="projectCat">BENCHMARK 5 &middot; MQM &middot; ESA &middot; LLM</span>
-        </div>
-        <div class="projectWrapper projectWrapper--6 skewElem">
-          <span class="projectName">
-            THE SCORECARD<span class="mask mask--6" data-splitting="chars"
-              >THE SCORECARD</span
-            >
-          </span>
-          <span class="projectCat">BENCHMARK 6 &middot; WEIGHT &times; SCORE &divide; 5</span>
+          <span class="projectCat">MEANING &middot; METER &middot; SINGABILITY</span>
         </div>
       </section>
       <div class="workRevealContainer">
@@ -316,7 +298,7 @@
         </div>
         <div class="workRevealWrapper">
           <div class="section section--1">
-            <p></p>
+            <div class="revealCopy"></div>
           </div>
           <div class="section section--2">
             <img />
@@ -357,49 +339,110 @@
             <div class="actSectionHead">
               <div class="actNo">01</div>
               <div>
-                <div class="actKicker">CLIP &middot; SUBTITLES</div>
-                <div class="actTitle">A JOE CLIP</div>
+                <div class="actKicker">CLIP</div>
+                <div class="actTitle">A GUMBALL CLIP</div>
               </div>
             </div>
-            <div class="actMedia">
-              <video
-                class="actVideo"
-                id="actClip"
-                poster="./textures/img/actClip.jpg"
-                controls
-                playsinline
-                preload="metadata"
+            <div class="actRow">
+              <div class="actCol">
+                <div class="actMedia">
+                  <video
+                    class="actVideo"
+                    id="actClip"
+                    poster="./textures/img/actClip.jpg"
+                    controls
+                    playsinline
+                    preload="metadata"
+                  >
+                    <source src="./textures/media/gumball.mp4" type="video/mp4" />
+                  </video>
+                  <div class="actMissing" id="clipMissing">
+                    ADD CLIP: textures/media/gumball.mp4
+                  </div>
+                </div>
+                <div class="actTask">
+                  TASK 01 &mdash; TRANSLATE THE CLIP. KEEP THE JOKE, NOT ONLY THE
+                  WORDS.
+                </div>
+              </div>
+              <div
+                class="actCard"
+                data-act-card
               >
-                <source src="./textures/media/joe.mp4" type="video/mp4" />
-                <track
-                  kind="subtitles"
-                  src="./textures/media/joe.vtt"
-                  srclang="en"
-                  label="English"
-                  default
-                />
-              </video>
-              <div class="actMissing" id="clipMissing">
-                ADD CLIP: textures/media/joe.mp4
+                <div class="actCardInner">
+                  <div class="actCardFace actCardFront">
+                    <div class="actCardLabel">TRANSCRIPTION</div>
+                    <div class="actCardScroll">
+                      <div class="actCardCue">
+                        <div class="actCardTime">00:00&ndash;00:01</div>
+                        <div class="actCardEn">Gumball and Darwin: (Giggling)</div>
+                      </div>
+                      <div class="actCardCue">
+                        <div class="actCardTime">00:01&ndash;00:04</div>
+                        <div class="actCardEn">
+                          Gumball: I got so little muscle definition, I need a
+                          muscle dictionary!
+                        </div>
+                      </div>
+                      <div class="actCardCue">
+                        <div class="actCardTime">00:04&ndash;00:05</div>
+                        <div class="actCardEn">Darwin: (Laughing)</div>
+                      </div>
+                      <div class="actCardCue">
+                        <div class="actCardTime">00:05&ndash;00:09</div>
+                        <div class="actCardEn">
+                          Tobias: Yeah, dude. The only thing you can lift with
+                          that body is my self-esteem.
+                        </div>
+                      </div>
+                      <div class="actCardCue">
+                        <div class="actCardTime">00:09&ndash;00:10</div>
+                        <div class="actCardEn">Darwin: (Laughing)</div>
+                      </div>
+                      <div class="actCardCue">
+                        <div class="actCardTime">00:10&ndash;00:11</div>
+                        <div class="actCardEn">Gumball: (Shocked gasp)</div>
+                      </div>
+                    </div>
+                    <div class="actCardHint">FLIPS WHEN TIME IS UP</div>
+                  </div>
+                  <div class="actCardFace actCardBack">
+                    <div class="actCardLabel">TRANSLATION</div>
+                    <div class="actCardScroll">
+                      <div class="actCardCue">
+                        <div class="actCardTime">00:00&ndash;00:01</div>
+                        <div class="actCardAr" lang="ar">(ضحك)</div>
+                      </div>
+                      <div class="actCardCue">
+                        <div class="actCardTime">00:01&ndash;00:04</div>
+                        <div class="actCardAr" lang="ar">
+                          عضلاتي غير واضحة إلى درجة أنني أحتاج إلى قاموس للعضلات!
+                        </div>
+                      </div>
+                      <div class="actCardCue">
+                        <div class="actCardTime">00:04&ndash;00:05</div>
+                        <div class="actCardAr" lang="ar">(يضحك)</div>
+                      </div>
+                      <div class="actCardCue">
+                        <div class="actCardTime">00:05&ndash;00:09</div>
+                        <div class="actCardAr" lang="ar">
+                          أجل يا رجل. الشيء الوحيد الذي يمكنك رفعه بهذا الجسد هو ثقتي
+                          بنفسي.
+                        </div>
+                      </div>
+                      <div class="actCardCue">
+                        <div class="actCardTime">00:09&ndash;00:10</div>
+                        <div class="actCardAr" lang="ar">(يضحك)</div>
+                      </div>
+                      <div class="actCardCue">
+                        <div class="actCardTime">00:10&ndash;00:11</div>
+                        <div class="actCardAr" lang="ar">(شهقة مصدومة)</div>
+                      </div>
+                    </div>
+                    <div class="actCardHint">TIME IS UP &middot; TRANSLATION</div>
+                  </div>
+                </div>
               </div>
-            </div>
-            <div class="actSubtitles">
-              <div class="actSubtitlesLabel">
-                SUBTITLES &middot; SAMPLE (REPLACE WITH YOURS)
-              </div>
-              <div class="actSubLine">
-                &ldquo;So I asked him: translate this joke for me.&rdquo;
-              </div>
-              <div class="actSubLine">
-                &ldquo;He said: a joke is not a word. A joke is a timing.&rdquo;
-              </div>
-              <div class="actSubLine">
-                &ldquo;[Laughter] And the timing is the first thing you lose.&rdquo;
-              </div>
-            </div>
-            <div class="actTask">
-              TASK 01 &mdash; TRANSLATE THE CLIP. KEEP THE JOKE, NOT ONLY THE
-              WORDS.
             </div>
           </section>
 
@@ -407,36 +450,79 @@
             <div class="actSectionHead">
               <div class="actNo">02</div>
               <div>
-                <div class="actKicker">POEM &middot; TWO VERSES</div>
-                <div class="actTitle">A VERSE FROM A POEM</div>
+                <div class="actKicker">SONG &middot; JULIA BOUTROS</div>
+                <div class="actTitle">ATLEK NIRANAKA</div>
               </div>
             </div>
-            <div class="actPoem">
-              <div class="actPoemBy">
-                IMRU&rsquo; AL-QAIS &middot; MU&rsquo;ALLAQA
+            <div class="actRow">
+              <div class="actCol">
+                <div class="actMedia actMedia--embed">
+                  <iframe
+                    src="https://www.youtube-nocookie.com/embed/1vZM2NbFLlQ?start=145&rel=0"
+                    title="Atlek Niranaka by Julia Boutros"
+                    loading="lazy"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen
+                  ></iframe>
+                </div>
+                <div class="actTask">
+                  TASK 02 &mdash; TRANSLATE THE LYRICS SO THEY CAN STILL BE SUNG.
+                  KEEP THE BEAT AND THE FEELING.
+                </div>
               </div>
-              <div class="actPoemAr" dir="rtl" lang="ar">
-                أَصَاحِ تَرَى بَرْقًا أُرِيكَ وَمِيضَهُ
+              <div
+                class="actCard"
+                data-act-card
+              >
+                <div class="actCardInner">
+                  <div class="actCardFace actCardFront">
+                    <div class="actCardLabel">TRANSCRIPTION</div>
+                    <div class="actCardScroll">
+                      <div class="actCardLine actCardAr" lang="ar">العز رفيقك والأمل</div>
+                      <div class="actCardLine actCardAr" lang="ar">وبمثلك يفتخر الوطن</div>
+                      <div class="actCardLine actCardAr" lang="ar">لن ييأس لو طال الزمن</div>
+                      <div class="actCardLine actCardAr" lang="ar">فجدار الخوف بك يهدم</div>
+                      <div class="actCardLine actCardAr" lang="ar">أطلق نيرانك لا ترحم</div>
+                      <div class="actCardLine actCardAr" lang="ar">أطلق نيرانك لا ترحم</div>
+                      <div class="actCardLine actCardAr" lang="ar">فرصتك بالسلاح تكلّم</div>
+                      <div class="actCardLine actCardAr" lang="ar">أطلق نيرانك لا ترحم</div>
+                      <div class="actCardLine actCardAr" lang="ar">فرصتك بالسلاح تكلّم</div>
+                    </div>
+                    <div class="actCardHint">FLIPS WHEN TIME IS UP</div>
+                  </div>
+                  <div class="actCardFace actCardBack">
+                    <div class="actCardLabel">TRANSLATION</div>
+                    <div class="actCardScroll">
+                      <div class="actCardLine actCardEn">
+                        With honor beside you and hope as your guide,
+                      </div>
+                      <div class="actCardLine actCardEn">
+                        The homeland takes pride in your strength and your stride.
+                      </div>
+                      <div class="actCardLine actCardEn">
+                        Though time may drag on, you will never despair;
+                      </div>
+                      <div class="actCardLine actCardEn">
+                        Your courage will shatter the walls of fear there.
+                      </div>
+                      <div class="actCardLine actCardEn">
+                        Unleash all your fire&mdash;let mercy be gone;
+                      </div>
+                      <div class="actCardLine actCardEn">
+                        Unleash all your fire&mdash;let your weapon speak on.
+                      </div>
+                      <div class="actCardLine actCardEn">
+                        Unleash all your fire&mdash;let mercy be gone;
+                      </div>
+                      <div class="actCardLine actCardEn">
+                        This chance is your own now&mdash;keep fighting till dawn.
+                      </div>
+                    </div>
+                    <div class="actCardHint">TIME IS UP &middot; TRANSLATION</div>
+                  </div>
+                </div>
               </div>
-              <div class="actPoemAr" dir="rtl" lang="ar">
-                كَلَمْعِ الْيَدَيْنِ فِي حَبِيٍّ مُكَلَّلِ
-              </div>
-              <div class="actPoemAr" dir="rtl" lang="ar">
-                يُضِيءُ سَنَاهُ أَوْ مَصَابِيحُ رَاهِبٍ
-              </div>
-              <div class="actPoemAr" dir="rtl" lang="ar">
-                أَمَالَ السَّلِيطَ بِالذُّبَالِ الْمُفَتَّلِ
-              </div>
-              <div class="actPoemGloss">
-                Friend, do you see the lightning? Let me show you its flash,
-                like the movement of two hands in piled and crowned cloud. Its
-                glow shines &mdash; or is it a monk&rsquo;s lamps, oil tipped
-                over twisted wicks?
-              </div>
-            </div>
-            <div class="actTask">
-              TASK 02 &mdash; TRANSLATE THE VERSES. KEEP THE IMAGE, THE SOUND AND
-              THE MOOD.
             </div>
           </section>
 
@@ -444,48 +530,72 @@
             <div class="actSectionHead">
               <div class="actNo">03</div>
               <div>
-                <div class="actKicker">SONG &middot; ARABIC LYRICS</div>
-                <div class="actTitle">JULIA BOROS</div>
+                <div class="actKicker">POEM &middot; ARABIC VERSE</div>
+                <div class="actTitle">A VERSE BY AL-SHAFI&rsquo;I</div>
               </div>
             </div>
-            <div class="actMedia">
-              <img src="./textures/img/actSong.jpg" alt="Julia Boros live at Atlantic" />
-              <div class="actMissing" id="songMissing">
-                ADD SONG: textures/media/julia-boros.mp3
+            <div class="actRow">
+              <div class="actCol">
+                <div class="actPoem">
+                  <div class="actPoemBy">
+                    IMAM AL-SHAFI&rsquo;I
+                  </div>
+                  <img
+                    class="actPoemImage"
+                    src="./textures/img/shafii-poem.webp"
+                    alt="Arabic verse by Imam al-Shafi'i"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="actTask">
+                  TASK 03 &mdash; TRANSLATE THE VERSES. KEEP THE IMAGE, THE SOUND AND
+                  THE MOOD.
+                </div>
               </div>
-            </div>
-            <div class="actAudioRow">
-              <div class="actAudioLabel">JULIA BOROS &middot; LIVE AT ATLANTIC</div>
-              <audio
-                class="actAudio"
-                id="actSong"
-                controls
-                preload="metadata"
+              <div
+                class="actCard"
+                data-act-card
               >
-                <source src="./textures/media/julia-boros.mp3" type="audio/mpeg" />
-              </audio>
-            </div>
-            <div class="actLyrics">
-              <div class="actLyricPair">
-                <div class="actLyricAr" dir="rtl" lang="ar">يا بحر خذني معك</div>
-                <div class="actLyricEn">O sea, take me with you</div>
+                <div class="actCardInner">
+                  <div class="actCardFace actCardFace--verse actCardFront">
+                    <div class="actCardVerse">A verse By Al Shafai</div>
+                    <div class="actCardHint">FLIPS WHEN TIME IS UP</div>
+                  </div>
+                  <div class="actCardFace actCardBack">
+                    <div class="actCardLabel">TRANSLATION</div>
+                    <div class="actCardScroll">
+                      <div class="actCardLine actCardEn">
+                        Rip out a tooth; let prison lock the gate.
+                      </div>
+                      <div class="actCardLine actCardEn">
+                        Let life depart&mdash;or turn back the hands of fate.
+                      </div>
+                      <div class="actCardLine actCardEn">
+                        Fan a fire; let shame become your name.
+                      </div>
+                      <div class="actCardLine actCardEn">
+                        Sell your house for less than half its claim.
+                      </div>
+                      <div class="actCardLine actCardEn">
+                        Sell your shoe; lose the friend your heart holds dear.
+                      </div>
+                      <div class="actCardLine actCardEn">
+                        Strike him with a rope, rough, knotted, and severe.
+                      </div>
+                      <div class="actCardLine actCardEn">
+                        All these are wounds a freeman may endure&mdash;
+                      </div>
+                      <div class="actCardLine actCardEn">
+                        But not to stand at a cruel man&rsquo;s door,
+                      </div>
+                      <div class="actCardLine actCardEn">
+                        Begging for mercy that will come no more.
+                      </div>
+                    </div>
+                    <div class="actCardHint">TIME IS UP &middot; TRANSLATION</div>
+                  </div>
+                </div>
               </div>
-              <div class="actLyricPair">
-                <div class="actLyricAr" dir="rtl" lang="ar">الليل طويل وأنا هنا</div>
-                <div class="actLyricEn">The night is long and I am here</div>
-              </div>
-              <div class="actLyricPair">
-                <div class="actLyricAr" dir="rtl" lang="ar">صوتك يبقى في الصدى</div>
-                <div class="actLyricEn">Your voice stays in the echo</div>
-              </div>
-              <div class="actLyricPair">
-                <div class="actLyricAr" dir="rtl" lang="ar">غني معي حتى الصباح</div>
-                <div class="actLyricEn">Sing with me until morning</div>
-              </div>
-            </div>
-            <div class="actTask">
-              TASK 03 &mdash; TRANSLATE THE LYRICS SO THEY CAN STILL BE SUNG.
-              KEEP THE BEAT AND THE FEELING.
             </div>
           </section>
         </div>

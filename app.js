@@ -38104,7 +38104,7 @@
         Pv = document.querySelector(".projectWrapper--6"),
         Wv = document.querySelectorAll("img"),
         Vv = document.querySelector(".aboutWrapper--2 img"),
-        qv = document.querySelector(".workRevealWrapper p"),
+        qv = document.querySelector(".workRevealWrapper .revealCopy"),
         Xv = document.querySelector(
           ".workRevealContainer .workRevealWrapper .section--2 img"
         ),
@@ -38571,7 +38571,7 @@
             (L_.rotation.x = 1 * Math.PI),
             (L_.position.y = 0.0325),
             (L_.position.x = 0.01),
-            L_.scale.set(0.1, 0.1, 0.1),
+            L_.scale.set(0.13, 0.13, 0.13),
             m_.add(L_);
         });
       let k_ = new rn(
@@ -39612,51 +39612,37 @@
           ) {
             case "stage1":
               (Jv[0].innerHTML = "BENCHMARK 1"),
-                (Jv[1].innerHTML = "JOKES"),
+                (Jv[1].innerHTML = "QUALITY METRICS"),
                 (qv.innerHTML =
-                  "A joke works through timing, double meaning and surprise.<br><br>Test: does the joke still make you laugh? Do both meanings survive?<br><br>A word-for-word version often keeps the words and loses the laugh."),
-                (Xv.src = "./textures/img/stage1.jpg"),
-                (Yv.innerHTML = "<a>BENCHMARK 1 OF 6</a>");
+                  "<h3>QUALITY DIMENSIONS</h3><ul><li><strong>Accuracy:</strong> preserves the source meaning.</li><li><strong>Fluency:</strong> reads naturally in the target language.</li><li><strong>Terminology:</strong> uses the right specialist terms.</li><li><strong>Style:</strong> keeps voice, register and tone.</li><li><strong>Fitness for purpose:</strong> works for its audience and use.</li></ul>" +
+                  "<h3>AUTOMATIC METRICS</h3><ul><li><strong>BLEU:</strong> counts matching word sequences against a reference; it can penalize valid paraphrases.</li><li><strong>BERTScore:</strong> compares contextual word meaning with a reference, but does not judge rhythm or style.</li><li><strong>BLEURT:</strong> a learned metric trained to estimate human quality judgments.</li><li><strong>COMET:</strong> uses the source, translation and reference to predict translation quality.</li><li><strong>Quality estimation:</strong> predicts quality when no reference translation is available.</li></ul>" +
+                  "<h3>HUMAN &amp; LLM EVALUATION</h3><ul><li><strong>MQM:</strong> annotators mark error spans, classify error types and severity, then derive a score.</li><li><strong>ESA:</strong> a lighter human assessment protocol used at WMT; human ratings still vary.</li><li><strong>GEMBA-MQM:</strong> asks GPT-4 for structured error annotations; its proprietary judge is a black box.</li><li>Combine metrics with trained human review; no single score proves a translation is good, fair or reliable.</li></ul>"),
+                (Xv.src = "./textures/img/stage4.jpg"),
+                (Yv.innerHTML = "<a>PAGE 1 OF 4</a>");
               break;
 case "stage2":
               (Jv[0].innerHTML = "BENCHMARK 2"),
-                (Jv[1].innerHTML = "POETRY"),
+                (Jv[1].innerHTML = "JOKES"),
                 (qv.innerHTML =
-                  "A poem carries image, sound and rhythm.<br><br>A literal version can keep the meaning and lose the poem.<br><br>Test: are the images vivid? Is the sound fitting? Is the mood the same?"),
-                (Xv.src = "./textures/img/stage2.jpg"),
-                (Yv.innerHTML = "<a>BENCHMARK 2 OF 6</a>");
+                  "<ul><li>Check whether the punchline still surprises and makes the target audience laugh.</li><li>Judge whether wordplay and double meanings survive, or are replaced by a culturally equivalent joke.</li><li>BLEU may penalize a rewritten punchline; BERTScore and COMET can check meaning but cannot measure humor.</li><li>Use target-language readers to rate timing, surprise and cultural fit.</li><li>MQM or ESA can flag lost meaning and wordplay, but a low error score does not guarantee a funny joke.</li></ul>"),
+                (Xv.src = "./textures/img/stage1.jpg"),
+                (Yv.innerHTML = "<a>PAGE 2 OF 4</a>");
               break;
 case "stage3":
               (Jv[0].innerHTML = "BENCHMARK 3"),
-                (Jv[1].innerHTML = "SONGS"),
+                (Jv[1].innerHTML = "POETRY"),
                 (qv.innerHTML =
-                  "Song lyrics must fit the melody, the beat and the voice.<br><br>Words may change to fit the note.<br><br>Test: can you sing it? Does each line land on the beat? Can you hear the words clearly?"),
-                (Xv.src = "./textures/img/stage3.jpg"),
-                (Yv.innerHTML = "<a>BENCHMARK 3 OF 6</a>");
+                  "<ul><li>Assess meaning, imagery, metaphor, tone and the poet's voice, not just literal word matches.</li><li>BLEU can penalize creative paraphrase; BERTScore and COMET are more meaning-aware but do not judge poetic sound.</li><li>Use MQM or ESA to identify genuine meaning errors while distinguishing them from deliberate poetic choices.</li><li>Ask human readers to rate imagery, rhythm, sound, tone and readability for the intended audience.</li><li>Compare more than one reader or language variety: a fluent translation can still miss cultural meaning.</li></ul>"),
+                (Xv.src = "./textures/img/stage2.jpg"),
+                (Yv.innerHTML = "<a>PAGE 3 OF 4</a>");
               break;
 case "stage4":
               (Jv[0].innerHTML = "BENCHMARK 4"),
-                (Jv[1].innerHTML = "AUTOMATIC METRICS"),
+                (Jv[1].innerHTML = "SONGS"),
                 (qv.innerHTML =
-                  "BLEU counts word sequences shared with a reference. Limit: it punishes good synonyms and new word order.<br><br>BERTScore compares meaning. Limit: it says little about rhythm.<br><br>COMET reads source, output and reference. Limit: it gives a number without a reason.<br><br>Good for volume. Weak for jokes, poetry and songs."),
-                (Xv.src = "./textures/img/stage4.jpg"),
-                (Yv.innerHTML = "<a>BENCHMARK 4 OF 6</a>");
-              break;
-case "stage5":
-              (Jv[0].innerHTML = "BENCHMARK 5"),
-                (Jv[1].innerHTML = "HUMAN JUDGES"),
-                (qv.innerHTML =
-                  "MQM: people mark errors by type and severity. A poetic choice can look like an error.<br><br>ESA: people mark error spans and give a total score. It depends on taste and skill.<br><br>LLM as a judge: a model lists errors, but the judge is also a black box.<br><br>Shared test sets (WMT): all systems get the same texts, so results can compare."),
-                (Xv.src = "./textures/img/stage5.jpg"),
-                (Yv.innerHTML = "<a>BENCHMARK 5 OF 6</a>");
-              break;
-case "stage6":
-              (Jv[0].innerHTML = "BENCHMARK 6"),
-                (Jv[1].innerHTML = "THE SCORECARD"),
-                (qv.innerHTML =
-                  "First, set the purpose: an anthology of world poetry for general readers.<br><br>Agree on the weights and freeze them: Meaning 25, Imagery 25, Sound and rhythm 20, Tone and voice 15, Readability 15.<br><br>Score each one from 1 to 5. Points = weight &times; score &divide; 5. The total is out of 100.<br><br>Announce the rule first: the higher total wins. A gap under 5 points is a tie."),
-                (Xv.src = "./textures/img/stage6.jpg"),
-                (Yv.innerHTML = "<a>BENCHMARK 6 OF 6</a>");
+                  "<ul><li>Judge whether the translation keeps the song's meaning, emotion and voice.</li><li>Test whether the words fit the melody: syllables, stress, beat and breath all matter.</li><li>BLEU, BERTScore and COMET can compare words or meaning, but cannot tell whether lyrics are singable.</li><li>Use MQM or ESA to catch omissions and meaning errors; have bilingual listeners assess rhythm, rhyme and naturalness.</li><li>Sing the translation aloud with the tune and ask whether the words remain clear and expressive.</li></ul>"),
+                (Xv.src = "./textures/img/stage3.jpg"),
+                (Yv.innerHTML = "<a>PAGE 4 OF 4</a>");
               break;
           }
                     let e = document.querySelectorAll(
@@ -41093,7 +41079,8 @@ case "stage6":
                       ease: "power3",
                     })));
           }),
-          Lv.addEventListener("mouseenter", () => {
+          Lv &&
+            Lv.addEventListener("mouseenter", () => {
             Sd.to(".projectName .mask--1 .char", 0.5, {
               opacity: 1,
               clipPath: "inset(0% 0% 0% 0%)",
@@ -41229,7 +41216,8 @@ case "stage6":
                       ease: "power3",
                     })));
           }),
-          Pv.addEventListener("mouseenter", () => {
+          Pv &&
+            Pv.addEventListener("mouseenter", () => {
             Sd.to(".projectName .mask--1 .char", 0.5, {
               opacity: 1,
               clipPath: "inset(0% 0% 0% 0%)",
@@ -41376,12 +41364,6 @@ case "stage6":
         }),
         Av.addEventListener("click", () => {
           (dy = "stage4"), X_();
-        }),
-        Lv.addEventListener("click", () => {
-          (dy = "stage5"), X_();
-        }),
-        Pv.addEventListener("click", () => {
-          (dy = "stage6"), X_();
         }),
         zg.addEventListener("mousedown", () => {
           Z_();

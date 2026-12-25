@@ -1783,7 +1783,7 @@ body {
   align-items: center;
   z-index: 3;
   font-family: "text";
-  color: white;
+  color: #000;
 }
 
 @media screen and (max-width: 1024px) {
@@ -1813,7 +1813,7 @@ body {
   font-size: 17vw;
   letter-spacing: 1vw;
   -webkit-text-stroke-width: 1px;
-  -webkit-text-stroke-color: white;
+  -webkit-text-stroke-color: #000;
   color: transparent;
 }
 
@@ -1836,7 +1836,7 @@ body {
   letter-spacing: 0.5vw;
   font-family: "title";
   -webkit-text-stroke-width: 1px;
-  -webkit-text-stroke-color: white;
+  -webkit-text-stroke-color: #000;
   color: transparent;
   opacity: 0;
   -webkit-clip-path: inset(0 0 100% 0);
@@ -1907,7 +1907,7 @@ body {
   }
 }
 
-.workRevealContainer .workRevealWrapper .section--1 p {
+.workRevealContainer .workRevealWrapper .section--1 .revealCopy {
   line-height: 25px;
   font-size: 17px;
   letter-spacing: 1.5px;
@@ -1919,7 +1919,7 @@ body {
 }
 
 @media screen and (max-width: 767px) {
-  .workRevealContainer .workRevealWrapper .section--1 p {
+  .workRevealContainer .workRevealWrapper .section--1 .revealCopy {
     font-size: 3.8vw;
     line-height: 2.8vh;
     letter-spacing: 0.3vw;
@@ -1971,9 +1971,9 @@ body {
 
 .workRevealContainer .linkProject a {
   text-decoration: none;
-  font-size: 17px;
+  font-size: 19px;
   letter-spacing: 1.5px;
-  color: white;
+  color: #000;
   opacity: 0;
   -webkit-clip-path: inset(0 0 100% 0);
   clip-path: inset(0 0 100% 0);
@@ -1992,7 +1992,7 @@ body {
 
 @media screen and (max-width: 767px) {
   .workRevealContainer .linkProject a {
-    font-size: 3.8vw;
+    font-size: 4.2vw;
     margin: 0 0 6% 0;
     -webkit-transform: translateY(25px);
     transform: translateY(25px);
@@ -2007,7 +2007,7 @@ body {
   height: 1px;
   bottom: 0;
   left: 0;
-  background: white;
+  background: #000;
   -webkit-transform: scaleX(0);
   transform: scaleX(0);
   -webkit-transform-origin: bottom right;
@@ -2229,7 +2229,7 @@ html.has-scroll-dragging {
   padding-right: 1.4vw;
   box-sizing: border-box;
 }
-.workRevealContainer .workRevealWrapper .section--1 p {
+.workRevealContainer .workRevealWrapper .section--1 .revealCopy {
   font-size: 14px;
   line-height: 23px;
   letter-spacing: 1.1px;
@@ -2409,15 +2409,19 @@ html.has-scroll-dragging {
   cursor: grab;
   -ms-touch-action: pan-y;
   touch-action: pan-y;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 .softmaxBlock .softmaxHint {
   position: absolute;
   right: 1.1vw;
   bottom: 1vw;
   font-family: "title";
-  font-size: 0.68vw;
+  font-size: 0.72vw;
   letter-spacing: 0.2vw;
-  opacity: 0.55;
+  opacity: 0.78;
   pointer-events: none;
 }
 .softmaxBlock .softmaxPanel {
@@ -3019,5 +3023,361 @@ html.has-scroll-dragging {
     left: 2vw;
     top: 2vw;
     padding: 1vw 1.6vw;
+  }
+}
+
+.workRevealContainer .workRevealWrapper .section--1 .revealCopy {
+  width: 100%;
+  font-size: clamp(20px, 1.5vw, 26px);
+  line-height: 1.65;
+  letter-spacing: 0.04em;
+}
+.workRevealContainer .workRevealWrapper .section--1 {
+  align-items: flex-start;
+}
+.workRevealContainer .workRevealWrapper .section--1 .revealCopy h3 {
+  margin: 0.4em 0 0.55em;
+  font-family: "title";
+  font-size: clamp(18px, 1.25vw, 24px);
+  letter-spacing: 0.12em;
+}
+.workRevealContainer .workRevealWrapper .section--1 .revealCopy ul {
+  margin: 0 0 1.15em;
+  padding-left: 1.25em;
+}
+.workRevealContainer .workRevealWrapper .section--1 .revealCopy li {
+  margin-bottom: 0.55em;
+}
+#app .container--about .aboutWrapper--2 .aboutSection p {
+  font-size: 19px;
+  line-height: 1.7;
+}
+#app .container--about .aboutWrapper--3 .courseSection p,
+#app .container--about .aboutWrapper--4 .skillsSection li {
+  font-size: 18px;
+  line-height: 1.7;
+}
+.softmaxBlock .softmaxExample,
+.softmaxBlock .softmaxStepText,
+.softmaxBlock .softmaxFormula {
+  font-size: clamp(15px, 1vw, 20px);
+}
+.softmaxBlock .softmaxStepTitle {
+  font-size: clamp(14px, 0.95vw, 18px);
+}
+.softmaxBlock .softmaxHint {
+  font-size: clamp(12px, 0.72vw, 15px);
+}
+.activityOverlay .actBarTitle,
+.activityOverlay .actBtn,
+.activityOverlay .actKicker,
+.activityOverlay .actScroll,
+.activityOverlay .actSubtitlesLabel,
+.activityOverlay .actPoemBy {
+  font-size: clamp(13px, 0.95vw, 18px);
+}
+.activityOverlay .actLead,
+.activityOverlay .actSubLine,
+.activityOverlay .actPoemGloss,
+.activityOverlay .actTask {
+  font-size: clamp(16px, 1.12vw, 22px);
+}
+.activityOverlay .actMedia--embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.activityOverlay .actPoemImage {
+  display: block;
+  width: min(100%, 420px);
+  max-height: 68vh;
+  margin: 2.5vh auto 0;
+  object-fit: contain;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+@media screen and (max-width: 1024px) {
+  .workRevealContainer .workRevealWrapper .section--1 .revealCopy {
+    font-size: clamp(17px, 2.6vw, 22px);
+  }
+  .activityOverlay .actBarTitle,
+  .activityOverlay .actBtn,
+  .activityOverlay .actKicker,
+  .activityOverlay .actScroll,
+  .activityOverlay .actSubtitlesLabel,
+  .activityOverlay .actPoemBy {
+    font-size: clamp(12px, 1.9vw, 16px);
+  }
+  .activityOverlay .actLead,
+  .activityOverlay .actSubLine,
+  .activityOverlay .actPoemGloss,
+  .activityOverlay .actTask {
+    font-size: clamp(15px, 2.4vw, 20px);
+  }
+  .softmaxBlock .softmaxExample,
+  .softmaxBlock .softmaxStepText,
+  .softmaxBlock .softmaxFormula {
+    font-size: clamp(15px, 2.3vw, 20px);
+  }
+}
+
+/* ===== Activity: task row + flip cards ===== */
+.activityOverlay .actRow {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: stretch;
+  -ms-flex-align: stretch;
+  align-items: stretch;
+  gap: 2.6vw;
+  width: 100%;
+}
+.activityOverlay .actCol {
+  -webkit-box-flex: 0;
+  -ms-flex: 0 0 auto;
+  flex: 0 0 auto;
+  width: min(54vw, 68vh);
+}
+.activityOverlay .actCol .actMedia,
+.activityOverlay .actCol .actPoem {
+  width: 100%;
+}
+.activityOverlay .actCol .actPoemImage {
+  max-height: 52vh;
+}
+.activityOverlay .actCol .actTask {
+  max-width: 100%;
+}
+.activityOverlay .actCard {
+  position: relative;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-flex: 1;
+  -ms-flex: 1 1 0;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 48vh;
+  -webkit-perspective: 1600px;
+  perspective: 1600px;
+  outline: none;
+}
+.activityOverlay .actCard:focus-visible .actCardFace {
+  border-color: #fff;
+}
+.activityOverlay .actCardInner {
+  position: relative;
+  -webkit-box-flex: 1;
+  -ms-flex: 1 1 auto;
+  flex: 1 1 auto;
+  width: 100%;
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  -ms-grid-rows: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  -webkit-transform-style: preserve-3d;
+  transform-style: preserve-3d;
+  will-change: transform;
+  -webkit-transition: -webkit-transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+  transition: -webkit-transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+  transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+  transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1),
+    -webkit-transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+.activityOverlay .actCard.is-flipped .actCardInner {
+  -webkit-transform: rotateY(180deg);
+  transform: rotateY(180deg);
+}
+.activityOverlay .actCardFace {
+  position: relative;
+  grid-column: 1;
+  grid-row: 1;
+  -ms-grid-column: 1;
+  -ms-grid-row: 1;
+  min-width: 0;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  padding: 1.5vw 1.6vw;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: -webkit-linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.08),
+    rgba(255, 255, 255, 0.02)
+  );
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.08),
+    rgba(255, 255, 255, 0.02)
+  );
+  overflow: hidden;
+}
+.activityOverlay .actCardFront {
+  -webkit-transform: translateZ(1px);
+  transform: translateZ(1px);
+}
+.activityOverlay .actCardBack {
+  -webkit-transform: rotateY(180deg) translateZ(1px);
+  transform: rotateY(180deg) translateZ(1px);
+  border-color: rgba(255, 255, 255, 0.5);
+  background: #11191f;
+}
+.activityOverlay .actCardLabel {
+  -webkit-box-flex: 0;
+  -ms-flex: 0 0 auto;
+  flex: 0 0 auto;
+  font-family: "title";
+  font-size: clamp(12px, 0.82vw, 16px);
+  letter-spacing: 0.26vw;
+  opacity: 0.6;
+  padding-bottom: 1vh;
+  margin-bottom: 1.4vh;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+.activityOverlay .actCardScroll {
+  -webkit-box-flex: 1;
+  -ms-flex: 1 1 auto;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: visible;
+  padding-right: 0.4vw;
+}
+.activityOverlay .actCardHint {
+  -webkit-box-flex: 0;
+  -ms-flex: 0 0 auto;
+  flex: 0 0 auto;
+  margin-top: 1.2vh;
+  font-family: "title";
+  font-size: clamp(10px, 0.64vw, 13px);
+  letter-spacing: 0.22vw;
+  opacity: 0.45;
+}
+.activityOverlay .actCardEn {
+  font-family: "text";
+  font-size: clamp(13px, 0.9vw, 18px);
+  line-height: 1.65;
+  letter-spacing: 0.04em;
+  opacity: 0.92;
+}
+.activityOverlay .actCardAr {
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  font-size: clamp(15px, 1.12vw, 22px);
+  line-height: 1.75;
+  direction: rtl;
+  unicode-bidi: plaintext;
+  text-align: right;
+  color: #fff;
+}
+.activityOverlay .actCardCue {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: baseline;
+  -ms-flex-align: baseline;
+  align-items: baseline;
+  gap: 1vw;
+  padding-bottom: 0.9vh;
+  margin-bottom: 1vh;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.activityOverlay .actCardCue .actCardEn,
+.activityOverlay .actCardCue .actCardAr {
+  -webkit-box-flex: 1;
+  -ms-flex: 1 1 auto;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.activityOverlay .actCardTime {
+  -webkit-box-flex: 0;
+  -ms-flex: 0 0 8.4vw;
+  flex: 0 0 8.4vw;
+  font-family: "title";
+  font-size: clamp(10px, 0.66vw, 13px);
+  letter-spacing: 0.08vw;
+  opacity: 0.5;
+  white-space: nowrap;
+  color: #fff;
+}
+.activityOverlay .actCardLine {
+  padding-bottom: 0.5vh;
+  margin-bottom: 0.5vh;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.activityOverlay .actCardLine.actCardAr {
+  line-height: 1.55;
+}
+.activityOverlay .actCardFace--verse {
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  text-align: center;
+}
+.activityOverlay .actCardVerse {
+  font-family: "title";
+  font-size: clamp(18px, 1.8vw, 36px);
+  line-height: 1.35;
+  letter-spacing: 0.2vw;
+}
+.activityOverlay .actCardFace--verse .actCardHint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 1.5vw;
+}
+@media screen and (max-width: 1024px) {
+  .activityOverlay .actRow {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    gap: 3vh;
+  }
+  .activityOverlay .actCol {
+    width: 100%;
+  }
+  .activityOverlay .actCard {
+    -webkit-box-flex: 0;
+    -ms-flex: 0 0 auto;
+    flex: 0 0 auto;
+    width: 100%;
+    min-height: 46vh;
+  }
+  .activityOverlay .actCardFace {
+    padding: 3vw;
+  }
+  .activityOverlay .actCardLabel {
+    font-size: clamp(12px, 1.9vw, 16px);
+    letter-spacing: 0.4vw;
+  }
+  .activityOverlay .actCardHint {
+    font-size: clamp(10px, 1.4vw, 13px);
+  }
+  .activityOverlay .actCardEn {
+    font-size: clamp(15px, 2.2vw, 20px);
+  }
+  .activityOverlay .actCardAr {
+    font-size: clamp(17px, 2.8vw, 26px);
+  }
+  .activityOverlay .actCardTime {
+    -ms-flex-preferred-size: 18vw;
+    flex-basis: 18vw;
+    font-size: clamp(10px, 1.5vw, 14px);
+  }
+  .activityOverlay .actCardVerse {
+    font-size: clamp(20px, 3.4vw, 34px);
   }
 }
