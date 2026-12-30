@@ -38103,10 +38103,10 @@
         Lv = document.querySelector(".projectWrapper--5"),
         Pv = document.querySelector(".projectWrapper--6"),
         Wv = document.querySelectorAll("img"),
-        Vv = document.querySelector(".aboutWrapper--2 img"),
+        Vv = document.querySelector(".aboutWrapper--2 .el3d"),
         qv = document.querySelector(".workRevealWrapper .revealCopy"),
         Xv = document.querySelector(
-          ".workRevealContainer .workRevealWrapper .section--2 img"
+          ".workRevealContainer .workRevealWrapper .section--2 .el3d"
         ),
         Yv = document.querySelector(".workRevealContainer .linkProject"),
         Jv = document.querySelectorAll(".workRevealContainer .title"),
@@ -38310,7 +38310,7 @@
             ease: "power3.in",
           });
       }
-      (Vv.src = "./textures/img/about.jpg");
+      /* Overview media is a 3D canvas element (no image). */
       const u_ = (e, t, n) => e * (1 - n) + t * n,
         p_ = (e) => (e * Math.PI) / 180,
         d_ = new (class {
@@ -38389,7 +38389,7 @@
         })({
           button: document.querySelector(".musicWrapper"),
           soundCanvas: document.querySelector(".canvas--music"),
-          color: "#b1b1b1",
+          color: "#1c262d",
         });
       d_.button.addEventListener("click", () => {
         a_
@@ -38507,9 +38507,9 @@
           (y_.aspect = v_.width / v_.height),
           y_.updateProjectionMatrix(),
           H_.setSize(v_.width, v_.height),
-          H_.setPixelRatio(Math.min(window.devicePixelRatio, 2)),
+          H_.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5)),
           B_.setSize(v_.width, v_.height),
-          B_.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+          B_.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
       });
       const y_ = new pn(45, v_.width / v_.height, 0.1, 1e3);
       (y_.position.z = 0.75), m_.add(y_);
@@ -38567,10 +38567,20 @@
           (L_ = e.scene),
             L_.traverse((e) => {
               e.isMesh && (e.material = T_);
-            }),
-            (L_.rotation.x = 1 * Math.PI),
-            (L_.position.y = 0.0325),
-            (L_.position.x = 0.01),
+            });
+          /* Center the 3D figure on its own bounding box so it stays in the middle of every screen. */
+          L_.updateMatrixWorld(!0);
+          var __box = new X().setFromObject(L_),
+            __mid = __box.getCenter(new W()),
+            __inner = new Pr();
+          L_.children.slice().forEach(function (ch) {
+            __inner.add(ch);
+          });
+          __inner.position.copy(__mid).negate();
+          L_.add(__inner);
+          (L_.rotation.x = 1 * Math.PI),
+            (L_.position.y = 0),
+            (L_.position.x = 0),
             L_.scale.set(0.13, 0.13, 0.13),
             m_.add(L_);
         });
@@ -38822,10 +38832,10 @@
       (F_.position.z = 0.05), F_.add(k_, C_, O_, N_, I_), m_.add(D_, F_);
       const H_ = new Ar({ canvas: Ug, antialias: !0, alpha: !0 });
       H_.setSize(v_.width, v_.height),
-        H_.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        H_.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
       const B_ = new Ar({ canvas: Gg, antialias: !0, alpha: !0 });
       B_.setSize(v_.width, v_.height),
-        B_.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        B_.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
       let z_ = new tm(B_),
         U_ = new im(g_, __);
       z_.addPass(U_);
@@ -39502,7 +39512,7 @@
                   (_y = !0), ew.start(), (wy = !1);
                 }, 2e3),
                 setTimeout(function () {
-                  (d_.color = "#b1b1b1"),
+                  (d_.color = "#1c262d"),
                     Sd.to(".musicWrapper", 0.1, { opacity: 0, ease: "power3" }),
                     Sd.to(".musicWrapper", 0.1, {
                       opacity: 1,
@@ -39545,7 +39555,7 @@
                       opacity: 0,
                       clipPath: "inset(0% 0% 100% 0%)",
                     }),
-                    Sd.to(".workRevealWrapper .section--2 img", 0, {
+                    Sd.to(".workRevealWrapper .section--2 .el3d", 0, {
                       opacity: 0,
                       clipPath: "inset(0% 0% 100% 0%)",
                       transform: "translateY(75px)",
@@ -39580,7 +39590,7 @@
                       opacity: 0,
                       clipPath: "inset(0% 0% 100% 0%)",
                     }),
-                    Sd.to(".workRevealWrapper .section--2 img", 0, {
+                    Sd.to(".workRevealWrapper .section--2 .el3d", 0, {
                       opacity: 0,
                       clipPath: "inset(0% 0% 100% 0%)",
                       transform: "translateY(150px)",
@@ -39617,7 +39627,7 @@
                   "<h3>QUALITY DIMENSIONS</h3><ul><li><strong>Accuracy:</strong> preserves the source meaning.</li><li><strong>Fluency:</strong> reads naturally in the target language.</li><li><strong>Terminology:</strong> uses the right specialist terms.</li><li><strong>Style:</strong> keeps voice, register and tone.</li><li><strong>Fitness for purpose:</strong> works for its audience and use.</li></ul>" +
                   "<h3>AUTOMATIC METRICS</h3><ul><li><strong>BLEU:</strong> counts matching word sequences against a reference; it can penalize valid paraphrases.</li><li><strong>BERTScore:</strong> compares contextual word meaning with a reference, but does not judge rhythm or style.</li><li><strong>BLEURT:</strong> a learned metric trained to estimate human quality judgments.</li><li><strong>COMET:</strong> uses the source, translation and reference to predict translation quality.</li><li><strong>Quality estimation:</strong> predicts quality when no reference translation is available.</li></ul>" +
                   "<h3>HUMAN &amp; LLM EVALUATION</h3><ul><li><strong>MQM:</strong> annotators mark error spans, classify error types and severity, then derive a score.</li><li><strong>ESA:</strong> a lighter human assessment protocol used at WMT; human ratings still vary.</li><li><strong>GEMBA-MQM:</strong> asks GPT-4 for structured error annotations; its proprietary judge is a black box.</li><li>Combine metrics with trained human review; no single score proves a translation is good, fair or reliable.</li></ul>"),
-                (Xv.src = "./textures/img/stage4.jpg"),
+                (Xv.setAttribute("data-el3d", "metrics")),
                 (Yv.innerHTML = "<a>PAGE 1 OF 4</a>");
               break;
 case "stage2":
@@ -39625,7 +39635,7 @@ case "stage2":
                 (Jv[1].innerHTML = "JOKES"),
                 (qv.innerHTML =
                   "<ul><li>Check whether the punchline still surprises and makes the target audience laugh.</li><li>Judge whether wordplay and double meanings survive, or are replaced by a culturally equivalent joke.</li><li>BLEU may penalize a rewritten punchline; BERTScore and COMET can check meaning but cannot measure humor.</li><li>Use target-language readers to rate timing, surprise and cultural fit.</li><li>MQM or ESA can flag lost meaning and wordplay, but a low error score does not guarantee a funny joke.</li></ul>"),
-                (Xv.src = "./textures/img/stage1.jpg"),
+                (Xv.setAttribute("data-el3d", "jokes")),
                 (Yv.innerHTML = "<a>PAGE 2 OF 4</a>");
               break;
 case "stage3":
@@ -39633,7 +39643,7 @@ case "stage3":
                 (Jv[1].innerHTML = "POETRY"),
                 (qv.innerHTML =
                   "<ul><li>Assess meaning, imagery, metaphor, tone and the poet's voice, not just literal word matches.</li><li>BLEU can penalize creative paraphrase; BERTScore and COMET are more meaning-aware but do not judge poetic sound.</li><li>Use MQM or ESA to identify genuine meaning errors while distinguishing them from deliberate poetic choices.</li><li>Ask human readers to rate imagery, rhythm, sound, tone and readability for the intended audience.</li><li>Compare more than one reader or language variety: a fluent translation can still miss cultural meaning.</li></ul>"),
-                (Xv.src = "./textures/img/stage2.jpg"),
+                (Xv.setAttribute("data-el3d", "poetry")),
                 (Yv.innerHTML = "<a>PAGE 3 OF 4</a>");
               break;
 case "stage4":
@@ -39641,7 +39651,7 @@ case "stage4":
                 (Jv[1].innerHTML = "SONGS"),
                 (qv.innerHTML =
                   "<ul><li>Judge whether the translation keeps the song's meaning, emotion and voice.</li><li>Test whether the words fit the melody: syllables, stress, beat and breath all matter.</li><li>BLEU, BERTScore and COMET can compare words or meaning, but cannot tell whether lyrics are singable.</li><li>Use MQM or ESA to catch omissions and meaning errors; have bilingual listeners assess rhythm, rhyme and naturalness.</li><li>Sing the translation aloud with the tune and ask whether the words remain clear and expressive.</li></ul>"),
-                (Xv.src = "./textures/img/stage3.jpg"),
+                (Xv.setAttribute("data-el3d", "songs")),
                 (Yv.innerHTML = "<a>PAGE 4 OF 4</a>");
               break;
           }
@@ -39707,7 +39717,7 @@ case "stage4":
                   ease: "power3",
                   delay: 2.5,
                 }),
-                Sd.to(".workRevealWrapper .section--2 img", 1, {
+                Sd.to(".workRevealWrapper .section--2 .el3d", 1, {
                   opacity: 1,
                   clipPath: "inset(0% 0% 0% 0%)",
                   transform: "translateY(0)",

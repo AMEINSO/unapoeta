@@ -3,16 +3,16 @@
   <head>
     <meta
       name="description"
-      content="Judging poetry translation, human and AI: softmax, benchmarks and a 10-minute translation activity."
+      content="Judging poetry translation, human and AI: softmax, benchmarks and timed translation activities."
     />
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="google" content="notranslate" />
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <title>JUDGING POETRY | Workshop</title>
-    <script defer="defer" src="./app.js"></script>
-    <script defer="defer" src="./workshop.js"></script>
-    <link href="./main.css" rel="stylesheet" />
+    <script defer="defer" src="./app.js?v=11"></script>
+    <script defer="defer" src="./workshop.js?v=11"></script>
+    <link href="./main.css?v=11" rel="stylesheet" />
   </head>
   <body>
     <div class="loaderContainer">
@@ -56,7 +56,7 @@
         <li class="media media--0">MATERIALS</li>
         <li class="media media--thoma">GROUPS OF FOUR OR FIVE</li>
         <li class="media media--thoma">PEN, PAPER, ONE SCREEN</li>
-        <li class="media media--thoma">10 MINUTES FOR 3 TASKS</li>
+        <li class="media media--thoma">5 MINUTES FOR EACH TASK</li>
       </div>
       <div class="linkWrapper linkWrapper--2">
         <li class="link link--home">
@@ -115,7 +115,12 @@
               one word using those probabilities.
             </p>
           </div>
-          <img />
+          <div
+            class="el3d el3d--about"
+            data-el3d="model"
+            role="img"
+            aria-label="3D diagram: words as points in space, with one path chosen: I, saw, the, moon"
+          ></div>
         </div>
 
         <div class="softmaxBlock">
@@ -290,6 +295,18 @@
           </span>
           <span class="projectCat">MEANING &middot; METER &middot; SINGABILITY</span>
         </div>
+        <div
+          class="projectWrapper projectWrapper--5 mafiaTrigger"
+          role="button"
+          tabindex="0"
+          aria-label="AI Mafia activity. Click and hold to open."
+        >
+          <span class="projectName">
+            AI MAFIA<span class="mask mask--5" data-splitting="chars">AI MAFIA</span>
+          </span>
+          <span class="projectCat">FOUR TRANSLATIONS &middot; ONE SUSPECT &middot; CLICK &amp; HOLD</span>
+          <span class="mafiaHold" aria-hidden="true"><span class="mafiaHoldFill"></span></span>
+        </div>
       </section>
       <div class="workRevealContainer">
         <span class="title title--1"></span>
@@ -301,7 +318,7 @@
             <div class="revealCopy"></div>
           </div>
           <div class="section section--2">
-            <img />
+            <div class="el3d el3d--reveal" data-el3d="metrics" aria-hidden="true"></div>
           </div>
         </div>
         <div class="linkProject"></div>
@@ -311,36 +328,53 @@
 
     <!-- ============ PAGE 3: ACTIVITY ============ -->
     <div class="showreelRevealContainer">
-      <video poster="./textures/img/reveal.jpg" playsinline></video>
+      <video playsinline></video>
       <div class="activityOverlay">
         <div class="actBar">
-          <div class="actBarTitle">ACTIVITY &middot; 3 TASKS &middot; 10 MINUTES</div>
-          <div class="actTimerGroup">
-            <div class="actTimer" id="actTimer">10:00</div>
-            <button class="actBtn actBtn--start" id="actStart" type="button">START</button>
-            <button class="actBtn" id="actReset" type="button">RESET</button>
-          </div>
+          <div class="actBarTitle">ACTIVITY &middot; 3 TASKS &middot; 5 MINUTES EACH</div>
           <button class="actBtn actClose" type="button">CLOSE</button>
         </div>
 
         <div class="actBody">
           <div class="actIntro">
-            <div class="actKicker">GROUP TASK</div>
-            <div class="actBig">TRANSLATE<br />ALL THREE</div>
-            <div class="actLead">
-              Work in groups of four or five. Watch, read and listen. Then
-              write one translation for each task. You have 10 minutes for all
-              three. Press START when you begin. The timer rings at zero.
+            <div class="actIntroText">
+              <div class="actKicker">GROUP TASK</div>
+              <div class="actBig">TRANSLATE<br />ALL THREE</div>
+              <div class="actLead">
+                Work in groups of four or five. Watch, read and listen. Then
+                write one translation for each task. Each task has its own timer
+                of 5 minutes. Press START under a task when you begin. The timer
+                rings at zero.
+              </div>
+              <div class="actScroll">SCROLL DOWN</div>
             </div>
-            <div class="actScroll">SCROLL DOWN</div>
+            <div class="actWheel" id="actWheel">
+              <div class="actWheelKicker">
+                DRAW THE GROUPS &middot; <span id="wheelCount">GROUP 0 / 6</span>
+              </div>
+              <div class="actWheelStage">
+                <canvas id="wheelCanvas" width="640" height="640" aria-hidden="true"></canvas>
+                <div class="actWheelPointer" aria-hidden="true"></div>
+              </div>
+              <button class="actBtn actBtn--start actWheelSpin" id="wheelSpin" type="button">SPIN</button>
+              <div class="actWheelResult" id="wheelResult" aria-live="polite">
+                Each spin picks 5 names and gives them 1 of the 3 tasks. A name
+                leaves the wheel after it is picked.
+              </div>
+            </div>
           </div>
 
-          <section class="actSection">
+          <section class="actSection" data-act-scope>
             <div class="actSectionHead">
               <div class="actNo">01</div>
               <div>
                 <div class="actKicker">CLIP</div>
                 <div class="actTitle">A GUMBALL CLIP</div>
+              </div>
+              <div class="actTimerGroup actTimerGroup--task" data-act-timer-group data-act-minutes="5">
+                <div class="actTimer" data-act-timer>05:00</div>
+                <button class="actBtn actBtn--start" type="button" data-act-start>START</button>
+                <button class="actBtn" type="button" data-act-reset>RESET</button>
               </div>
             </div>
             <div class="actRow">
@@ -349,10 +383,9 @@
                   <video
                     class="actVideo"
                     id="actClip"
-                    poster="./textures/img/actClip.jpg"
                     controls
                     playsinline
-                    preload="metadata"
+                    preload="auto"
                   >
                     <source src="./textures/media/gumball.mp4" type="video/mp4" />
                   </video>
@@ -362,7 +395,7 @@
                 </div>
                 <div class="actTask">
                   TASK 01 &mdash; TRANSLATE THE CLIP. KEEP THE JOKE, NOT ONLY THE
-                  WORDS.
+                  WORDS. THE DUBBED VERSION IS IN THE CARD.
                 </div>
               </div>
               <div
@@ -370,39 +403,18 @@
                 data-act-card
               >
                 <div class="actCardInner">
-                  <div class="actCardFace actCardFront">
-                    <div class="actCardLabel">TRANSCRIPTION</div>
-                    <div class="actCardScroll">
-                      <div class="actCardCue">
-                        <div class="actCardTime">00:00&ndash;00:01</div>
-                        <div class="actCardEn">Gumball and Darwin: (Giggling)</div>
-                      </div>
-                      <div class="actCardCue">
-                        <div class="actCardTime">00:01&ndash;00:04</div>
-                        <div class="actCardEn">
-                          Gumball: I got so little muscle definition, I need a
-                          muscle dictionary!
-                        </div>
-                      </div>
-                      <div class="actCardCue">
-                        <div class="actCardTime">00:04&ndash;00:05</div>
-                        <div class="actCardEn">Darwin: (Laughing)</div>
-                      </div>
-                      <div class="actCardCue">
-                        <div class="actCardTime">00:05&ndash;00:09</div>
-                        <div class="actCardEn">
-                          Tobias: Yeah, dude. The only thing you can lift with
-                          that body is my self-esteem.
-                        </div>
-                      </div>
-                      <div class="actCardCue">
-                        <div class="actCardTime">00:09&ndash;00:10</div>
-                        <div class="actCardEn">Darwin: (Laughing)</div>
-                      </div>
-                      <div class="actCardCue">
-                        <div class="actCardTime">00:10&ndash;00:11</div>
-                        <div class="actCardEn">Gumball: (Shocked gasp)</div>
-                      </div>
+                  <div class="actCardFace actCardFront actCardFront--video">
+                    <div class="actCardLabel">DUBBED VERSION</div>
+                    <div class="actCardVideoWrap">
+                      <video
+                        class="actCardVideo"
+                        id="actDubbed"
+                        controls
+                        playsinline
+                        preload="auto"
+                      >
+                        <source src="./textures/media/gumball-dubbed.mp4" type="video/mp4" />
+                      </video>
                     </div>
                     <div class="actCardHint">FLIPS WHEN TIME IS UP</div>
                   </div>
@@ -446,12 +458,17 @@
             </div>
           </section>
 
-          <section class="actSection">
+          <section class="actSection" data-act-scope>
             <div class="actSectionHead">
               <div class="actNo">02</div>
               <div>
                 <div class="actKicker">SONG &middot; JULIA BOUTROS</div>
                 <div class="actTitle">ATLEK NIRANAKA</div>
+              </div>
+              <div class="actTimerGroup actTimerGroup--task" data-act-timer-group data-act-minutes="5">
+                <div class="actTimer" data-act-timer>05:00</div>
+                <button class="actBtn actBtn--start" type="button" data-act-start>START</button>
+                <button class="actBtn" type="button" data-act-reset>RESET</button>
               </div>
             </div>
             <div class="actRow">
@@ -526,26 +543,38 @@
             </div>
           </section>
 
-          <section class="actSection">
+          <section class="actSection" data-act-scope>
             <div class="actSectionHead">
               <div class="actNo">03</div>
               <div>
                 <div class="actKicker">POEM &middot; ARABIC VERSE</div>
                 <div class="actTitle">A VERSE BY AL-SHAFI&rsquo;I</div>
               </div>
+              <div class="actTimerGroup actTimerGroup--task" data-act-timer-group data-act-minutes="5">
+                <div class="actTimer" data-act-timer>05:00</div>
+                <button class="actBtn actBtn--start" type="button" data-act-start>START</button>
+                <button class="actBtn" type="button" data-act-reset>RESET</button>
+              </div>
             </div>
             <div class="actRow">
               <div class="actCol">
-                <div class="actPoem">
-                  <div class="actPoemBy">
-                    IMAM AL-SHAFI&rsquo;I
+                <div
+                  class="actPoem3d"
+                  data-poem3d
+                  role="img"
+                  aria-label="Arabic verse by Imam al-Shafi'i: leaving a tooth, prison or loss is easier than standing at a cruel man's door begging for a gift"
+                >
+                  <div class="actPoem3dInner">
+                    <div class="actPoem3dBy">IMAM AL-SHAFI&rsquo;I</div>
+                    <div class="actPoem3dLine" lang="ar">لَقَلْعُ ضِرْسٍ وَضَرْبُ حَبْسِ</div>
+                    <div class="actPoem3dLine" lang="ar">وَنَزْعُ نَفْسٍ وَرَدُّ أَمْسِ</div>
+                    <div class="actPoem3dLine" lang="ar">وَنَفْخُ نَارٍ وَحَمْلُ عَارٍ</div>
+                    <div class="actPoem3dLine" lang="ar">وَبَيْعُ دَارٍ بِرُبْعِ فَلْسِ</div>
+                    <div class="actPoem3dLine" lang="ar">وَبَيْعُ خُفٍّ وَعَدَمُ إِلْفٍ</div>
+                    <div class="actPoem3dLine" lang="ar">وَضَرْبُ أَلْفٍ بِحَبْلِ قَلْسِ</div>
+                    <div class="actPoem3dLine" lang="ar">أَهوَنُ مِنْ وَقْفَةِ الحُرِّ</div>
+                    <div class="actPoem3dLine" lang="ar">يَرْجُو نَوَالًا بِبَابِ نَحْسِ</div>
                   </div>
-                  <img
-                    class="actPoemImage"
-                    src="./textures/img/shafii-poem.webp"
-                    alt="Arabic verse by Imam al-Shafi'i"
-                    loading="lazy"
-                  />
                 </div>
                 <div class="actTask">
                   TASK 03 &mdash; TRANSLATE THE VERSES. KEEP THE IMAGE, THE SOUND AND
@@ -600,6 +629,141 @@
           </section>
         </div>
       </div>
+    </div>
+
+    <div class="mafiaRevealContainer" id="mafiaReveal" aria-hidden="true">
+      <div class="activityOverlay mafiaOverlay">
+        <div class="actBar">
+          <div class="actBarTitle">AI MAFIA &middot; BENCHMARK ACTIVITY &middot; 5 MINUTES</div>
+          <button class="actBtn mafiaClose" type="button">CLOSE</button>
+        </div>
+        <div class="mafiaBody">
+          <div class="mafiaKicker">BENCHMARK ACTIVITY &middot; THE VERSE</div>
+          <div class="mafiaTitle">AI MAFIA</div>
+          <div class="mafiaLead">
+            Four people read the same verse. Each one gives a different
+            translation: one is from AI and three are from humans. The class
+            suspects the four. One suspect has to defend the translation.
+          </div>
+
+          <div class="mafiaRound mafiaRound--top">
+            <div class="mafiaCol">
+              <div class="mafiaLabel">RULES</div>
+              <ol class="mafiaRules">
+                <li>
+                  Four individuals give four different translations: 1 AI
+                  translation and 3 human translations.
+                </li>
+                <li>Other colleagues in the class suspect them.</li>
+                <li>One suspect has to defend the translation.</li>
+              </ol>
+              <div class="actTimerGroup actTimerGroup--task mafiaTimer" data-act-timer-group data-act-minutes="5">
+                <div class="actTimer" data-act-timer>05:00</div>
+                <button class="actBtn actBtn--start" type="button" data-act-start>START</button>
+                <button class="actBtn" type="button" data-act-reset>RESET</button>
+              </div>
+            </div>
+            <div class="mafiaVerse">
+              <div class="mafiaLabel">THE VERSE &middot; AHMED SHAWQI</div>
+              <img
+                src="./textures/img/ai-mafia-verse.jpg"
+                alt="Arabic verse by Ahmed Shawqi: the minister died, so who will rule the beasts? The donkey said: my minister chose this by himself. She laughed and said: what did he see in the donkey?"
+              />
+            </div>
+          </div>
+
+          <div class="mafiaCardsHead">
+            <div class="mafiaLabel">FOUR TRANSLATIONS &middot; ONE IS AI &middot; WHICH ONE?</div>
+          </div>
+          <div class="mafiaCards" id="mafiaCards">
+            <article class="mafiaCard" data-verdict="human">
+              <div class="mafiaCardInner">
+                <div class="mafiaCardFace mafiaCardFront">
+                  <div class="mafiaCardNo">1</div>
+                  <div class="mafiaCardText">
+                    <p>The vizier is dead who leads the beasts?</p>
+                    <p>The lion said, &ldquo;The donkey&rsquo;s my choice, at least.&rdquo;</p>
+                    <p>&ldquo;I rule, decide, and plan; my will&rsquo;s released.&rdquo;</p>
+                    <p>They laughed and scoffed, their mockery increased:</p>
+                    <p>&ldquo;What worth in that worn-out mind, at least?&rdquo;</p>
+                  </div>
+                </div>
+                <div class="mafiaCardFace mafiaCardBack">
+                  <div class="mafiaCardNo">1</div>
+                  <div class="mafiaVerdict">HUMAN</div>
+                </div>
+              </div>
+            </article>
+            <article class="mafiaCard" data-verdict="ai">
+              <div class="mafiaCardInner">
+                <div class="mafiaCardFace mafiaCardFront">
+                  <div class="mafiaCardNo">2</div>
+                  <div class="mafiaCardText">
+                    <p>Our minister has died who rules the land?</p>
+                    <p>The lion said, &ldquo;The donkey is my chosen man.&rdquo;</p>
+                    <p>&ldquo;By my own will, I rule, decide, and plan.&rdquo;</p>
+                    <p>They laughed aloud and mocked him where they ran:</p>
+                    <p>&ldquo;What worth could he see in such a foolish plan?&rdquo;</p>
+                  </div>
+                </div>
+                <div class="mafiaCardFace mafiaCardBack">
+                  <div class="mafiaCardNo">2</div>
+                  <div class="mafiaVerdict">AI</div>
+                </div>
+              </div>
+            </article>
+            <article class="mafiaCard" data-verdict="human">
+              <div class="mafiaCardInner">
+                <div class="mafiaCardFace mafiaCardFront">
+                  <div class="mafiaCardNo">3</div>
+                  <div class="mafiaCardText">
+                    <p>Our minister has died&mdash;who now shall rule the brood?&rdquo;</p>
+                    <p>The lion said: &ldquo;The donkey is my chosen man.&rdquo;</p>
+                    <p>&ldquo;By my own will alone, I rule, decide, and plan.&rdquo;</p>
+                    <p>They laughed aloud and said in mockery and scorn:</p>
+                    <p>&ldquo;What worth did he behold in such a mind so worn?&rdquo;</p>
+                  </div>
+                </div>
+                <div class="mafiaCardFace mafiaCardBack">
+                  <div class="mafiaCardNo">3</div>
+                  <div class="mafiaVerdict">HUMAN</div>
+                </div>
+              </div>
+            </article>
+            <article class="mafiaCard" data-verdict="human">
+              <div class="mafiaCardInner">
+                <div class="mafiaCardFace mafiaCardFront">
+                  <div class="mafiaCardNo">4</div>
+                  <div class="mafiaCardText">
+                    <p>The minister has died; who now shall shepherd the leeches&rsquo; band?</p>
+                    <p>The lion said, &ldquo;The jackal takes the stand,</p>
+                    <p>I choose him, I command.&rdquo;</p>
+                    <p>With laughter, they filled the strand:</p>
+                    <p>&ldquo;A jackal to govern all the lands?&rdquo;</p>
+                  </div>
+                </div>
+                <div class="mafiaCardFace mafiaCardBack">
+                  <div class="mafiaCardNo">4</div>
+                  <div class="mafiaVerdict">HUMAN</div>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="mafiaRevealRow">
+            <button class="actBtn actBtn--start mafiaRevealBtn" id="mafiaRevealBtn" type="button">REVEAL THE AI</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sigLoader" id="sigLoader" aria-hidden="true">
+      <span class="signatureLabel">TEAM &middot; SIGNED IN INK</span>
+      <svg class="signatureSvg" viewBox="0 0 440 200" aria-hidden="true" focusable="false">
+        <text class="sigLine" x="4" y="60">M-Amine Morhli</text>
+        <text class="sigLine" x="4" y="116">Nour Ounaha</text>
+        <text class="sigLine" x="4" y="172">Meryem Bouada</text>
+        <path class="sigFlourish" d="M4 188 C 70 172, 130 202, 232 186" />
+      </svg>
     </div>
 
     <div class="musicWrapper">

@@ -2126,12 +2126,6 @@ body {
   z-index: -1;
 }
 
-@media screen and (orientation: landscape) and (max-width: 1024px) {
-  .canvas--main {
-    display: none;
-  }
-}
-
 .canvas--noise {
   z-index: -2;
   mix-blend-mode: difference;
@@ -3379,5 +3373,1179 @@ html.has-scroll-dragging {
   }
   .activityOverlay .actCardVerse {
     font-size: clamp(20px, 3.4vw, 34px);
+  }
+}
+
+/* ===== Light palette for projector ===== */
+body {
+  background: #f4f1ea;
+  color: #14181c;
+}
+.loaderContainer .progress {
+  color: #14181c;
+}
+.rotateMobileIndication span {
+  color: #14181c;
+}
+.menuReveal .linkWrapper {
+  color: #14181c;
+}
+.menuReveal .linkWrapper .media a {
+  color: #14181c;
+}
+.menuReveal .linkWrapper .media a:after {
+  background: #14181c;
+}
+.menuReveal .linkWrapper .link a {
+  -webkit-text-stroke-color: #14181c;
+}
+.menuReveal .linkWrapper .link .mask {
+  color: #14181c;
+}
+.homeLink {
+  color: #14181c;
+}
+#app .container--home .titleWrapper {
+  color: #14181c;
+}
+#app .container--about .title {
+  -webkit-text-stroke-color: #14181c;
+}
+#app .container--about .title--hey {
+  color: #14181c;
+}
+#app .container--about .aboutWrapper p,
+#app .container--about .aboutWrapper--2 .aboutSection p,
+#app .container--about .aboutWrapper--3 .courseSection p {
+  color: #14181c;
+}
+#app .container--about .aboutWrapper span {
+  color: #14181c;
+}
+#app .container--about .aboutWrapper--4 .skillsSection li {
+  color: #14181c;
+}
+#app .container--work .projectWrapper {
+  color: #14181c;
+}
+#app .container--work .projectWrapper .projectName {
+  -webkit-text-stroke-color: #14181c;
+}
+#app .container--work .projectWrapper .mask {
+  color: #14181c;
+}
+.workRevealMask {
+  background: #e6e1d7;
+}
+.showreelRevealContainer {
+  background: #f4f1ea;
+}
+.showreelRevealContainer span {
+  color: #14181c;
+}
+/* Softmax block */
+#app .container--about .softmaxBlock {
+  border-color: rgba(20, 24, 28, 0.18);
+  background: rgba(255, 255, 255, 0.72);
+  color: #14181c;
+}
+.softmaxBlock .softmaxCanvasWrap {
+  border-color: rgba(20, 24, 28, 0.18);
+  background: radial-gradient(circle at 50% 45%, #ffffff, #e7e2d8);
+}
+.softmaxBlock .softmaxExample {
+  border-left-color: rgba(20, 24, 28, 0.5);
+}
+.softmaxBlock .softmaxStep {
+  border-color: rgba(20, 24, 28, 0.16);
+}
+.softmaxBlock .softmaxStep.is-on {
+  border-color: rgba(31, 111, 208, 0.7);
+  background: rgba(31, 111, 208, 0.08);
+}
+.softmaxBlock .softmaxStepNo {
+  color: #1f6fd0;
+}
+/* Activity page */
+.showreelRevealContainer .activityOverlay {
+  background: #f4f1ea;
+  color: #14181c;
+}
+.activityOverlay .actBar {
+  background: rgba(244, 241, 234, 0.92);
+  border-bottom-color: rgba(20, 24, 28, 0.16);
+}
+.activityOverlay .actTimer {
+  color: #14181c;
+}
+.activityOverlay .actTimer.is-up {
+  color: #c62828;
+}
+.activityOverlay .actBtn {
+  color: #14181c;
+  border-color: rgba(20, 24, 28, 0.5);
+}
+.activityOverlay .actBtn:hover {
+  background: #14181c;
+  color: #f4f1ea;
+}
+.activityOverlay .actBtn--start {
+  background: #14181c;
+  color: #f4f1ea;
+  border-color: #14181c;
+}
+.activityOverlay .actBtn--start:hover,
+.activityOverlay .actBtn--start.is-running {
+  background: transparent;
+  color: #14181c;
+}
+.activityOverlay .actSection {
+  border-top-color: rgba(20, 24, 28, 0.14);
+}
+.activityOverlay .actNo {
+  -webkit-text-stroke-color: rgba(20, 24, 28, 0.72);
+}
+.activityOverlay .actMedia {
+  border-color: rgba(20, 24, 28, 0.25);
+}
+.activityOverlay .actMissing {
+  border-color: rgba(20, 24, 28, 0.5);
+  background: rgba(244, 241, 234, 0.9);
+  color: #14181c;
+}
+.activityOverlay .actPoemAr {
+  color: #14181c;
+}
+.activityOverlay .actPoemImage {
+  border-color: rgba(20, 24, 28, 0.2);
+}
+.activityOverlay .actTask {
+  border-color: rgba(20, 24, 28, 0.45);
+  background: rgba(255, 255, 255, 0.55);
+}
+.activityOverlay .actSubtitles {
+  border-left-color: rgba(20, 24, 28, 0.4);
+}
+.activityOverlay .actPoemGloss {
+  border-top-color: rgba(20, 24, 28, 0.16);
+}
+.activityOverlay .actLyricPair {
+  border-bottom-color: rgba(20, 24, 28, 0.12);
+}
+.activityOverlay .actLyricAr {
+  color: #14181c;
+}
+.activityOverlay .actCard:focus-visible .actCardFace {
+  border-color: #14181c;
+}
+.activityOverlay .actCardFace {
+  border-color: rgba(20, 24, 28, 0.25);
+  background: -webkit-linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.9),
+    rgba(255, 255, 255, 0.55)
+  );
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.9),
+    rgba(255, 255, 255, 0.55)
+  );
+}
+.activityOverlay .actCardBack {
+  border-color: rgba(20, 24, 28, 0.55);
+  background: #e9e3d8;
+}
+.activityOverlay .actCardLabel {
+  border-bottom-color: rgba(20, 24, 28, 0.18);
+}
+.activityOverlay .actCardAr {
+  color: #14181c;
+}
+.activityOverlay .actCardCue {
+  border-bottom-color: rgba(20, 24, 28, 0.12);
+}
+.activityOverlay .actCardTime {
+  color: #14181c;
+}
+.activityOverlay .actCardLine {
+  border-bottom-color: rgba(20, 24, 28, 0.12);
+}
+.showreelRevealContainer .revealOverlay {
+  color: #14181c;
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(244, 241, 234, 0.25),
+    rgba(244, 241, 234, 0.78)
+  );
+}
+.revealOverlay .revealCard {
+  background: rgba(255, 255, 255, 0.7);
+  border-color: rgba(20, 24, 28, 0.24);
+}
+@media screen and (max-width: 1024px) {
+  .menuReveal .linkWrapper .link a {
+    color: #14181c;
+  }
+  #app .container--work .projectWrapper .projectName {
+    color: #14181c;
+  }
+}
+/* ===== Workshop v3: 3D elements, hero fix, signature, task timers, AI Mafia, bolder text ===== */
+
+/* Hero: same composition on all displays (left / right margins as on desktop) */
+#app .container--home {
+  position: relative;
+}
+@media screen and (max-width: 1024px) {
+  #app .container--home .titleWrapper .title--1 {
+    margin: 0 0 0 18%;
+  }
+  #app .container--home .titleWrapper .title--2 {
+    margin: 0 9% 0 0;
+  }
+  #app .container--home .titleWrapper .subtitle--1 {
+    margin: 0 0 0 18.3%;
+  }
+  #app .container--home .titleWrapper .subtitle--2 {
+    margin: 0 9.8% 0 0;
+  }
+}
+
+/* Signature loading screen: the team names write in ink during the Activity transition */
+.sigLoader {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 55;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  gap: 1.6vh;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  padding: 4vh 4vw;
+  background: #f4f1ea;
+  color: #14181c;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  -webkit-transition: opacity 0.35s ease, visibility 0s linear 0.35s;
+  transition: opacity 0.35s ease, visibility 0s linear 0.35s;
+}
+.sigLoader.is-on {
+  opacity: 1;
+  visibility: visible;
+  -webkit-transition: opacity 0.25s ease;
+  transition: opacity 0.25s ease;
+}
+.sigLoader.is-out {
+  opacity: 0;
+}
+.sigLoader .signatureLabel {
+  font-family: "title";
+  font-size: clamp(10px, 0.8vw, 15px);
+  letter-spacing: 0.3vw;
+  opacity: 0.62;
+}
+.sigLoader .signatureSvg {
+  display: block;
+  width: clamp(270px, 36vw, 620px);
+  height: auto;
+  overflow: visible;
+}
+.sigLoader .signatureSvg .sigLine {
+  font-family: "Segoe Script", "Bradley Hand", "Brush Script MT",
+    "Lucida Handwriting", cursive;
+  font-size: 46px;
+  font-weight: 600;
+  fill: #14181c;
+  stroke: #14181c;
+  stroke-width: 1.1px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sigLoader .signatureSvg .sigFlourish {
+  fill: none;
+  stroke: #1f6fd0;
+  stroke-width: 2.4px;
+  stroke-linecap: round;
+}
+
+/* 3D canvas elements */
+.el3d {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(20, 24, 28, 0.18);
+  background: radial-gradient(circle at 50% 42%, #ffffff, #e7e2d8);
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+}
+.el3d > canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#app .container--about .aboutWrapper--2 .el3d--about {
+  -webkit-box-flex: 0;
+  -ms-flex: 0 0 auto;
+  flex: 0 0 auto;
+  width: 38%;
+  margin: 0 0 0 2%;
+  aspect-ratio: 1 / 1;
+  -ms-flex-item-align: center;
+  align-self: center;
+}
+@media screen and (max-width: 1024px) {
+  #app .container--about .aboutWrapper--2 .el3d--about {
+    width: 48%;
+  }
+}
+@media screen and (max-width: 767px) {
+  #app .container--about .aboutWrapper--2 .el3d--about {
+    width: 88%;
+    margin: 0 0 9% 0;
+  }
+}
+.workRevealContainer .workRevealWrapper .section--2 .el3d--reveal {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  max-height: 68vh;
+  opacity: 0;
+  -webkit-clip-path: inset(0 0 100% 0);
+  clip-path: inset(0 0 100% 0);
+  -webkit-transform: translateY(150px);
+  transform: translateY(150px);
+}
+@media screen and (max-width: 767px) {
+  .workRevealContainer .workRevealWrapper .section--2 .el3d--reveal {
+    -webkit-transform: translateY(75px);
+    transform: translateY(75px);
+  }
+}
+
+/* Gumball card: dubbed video instead of subtitles */
+.activityOverlay .actCardFront--video {
+  padding: 1.2vw 1.2vw 1.1vw;
+}
+.activityOverlay .actCardVideoWrap {
+  position: relative;
+  -webkit-box-flex: 1;
+  -ms-flex: 1 1 auto;
+  flex: 1 1 auto;
+  min-height: 0;
+  margin-top: 0.2vh;
+}
+.activityOverlay .actCardVideo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  -o-object-fit: contain;
+  object-fit: contain;
+  opacity: 1;
+  pointer-events: auto;
+  background: #000;
+  border: 1px solid rgba(20, 24, 28, 0.2);
+}
+@media screen and (max-width: 1024px) {
+  .activityOverlay .actCardFront--video {
+    padding: 3vw;
+  }
+}
+
+/* Task timers in each activity section head */
+.activityOverlay .actSectionHead {
+  -ms-flex-wrap: wrap;
+  flex-wrap: wrap;
+  row-gap: 1.6vh;
+}
+.activityOverlay .actTimerGroup--task {
+  margin-left: auto;
+}
+@media screen and (max-width: 1024px) {
+  .activityOverlay .actSectionHead .actTimerGroup--task {
+    width: 100%;
+    margin-left: 0;
+  }
+}
+
+/* Poetry task: 3D verse element (no picture) */
+.activityOverlay .actPoem3d {
+  width: 100%;
+  min-height: 46vh;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  padding: 2vh 0;
+  -webkit-perspective: 1100px;
+  perspective: 1100px;
+  overflow: hidden;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+}
+.activityOverlay .actPoem3dInner {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  padding: 3.2vh 2vw 2.6vh;
+  background: -webkit-linear-gradient(300deg, #fffdf7, #efe8d9);
+  background: linear-gradient(150deg, #fffdf7, #efe8d9);
+  border: 1px solid #b99356;
+  outline: 1px solid rgba(185, 147, 86, 0.35);
+  outline-offset: 5px;
+  box-shadow: 0 28px 42px -22px rgba(20, 24, 28, 0.5),
+    inset 0 2px 0 rgba(255, 255, 255, 0.85);
+  -webkit-transform-style: preserve-3d;
+  transform-style: preserve-3d;
+  -webkit-transform: rotateX(4deg) rotateY(-10deg);
+  transform: rotateX(4deg) rotateY(-10deg);
+  will-change: transform;
+}
+.activityOverlay .actPoem3dBy {
+  font-family: "title";
+  font-size: clamp(12px, 0.82vw, 16px);
+  letter-spacing: 0.3vw;
+  color: #8a6a35;
+  text-align: center;
+  margin-bottom: 2vh;
+  -webkit-transform: translateZ(20px);
+  transform: translateZ(20px);
+}
+.activityOverlay .actPoem3dLine {
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  font-size: clamp(17px, 1.55vw, 29px);
+  line-height: 1.95;
+  font-weight: 700;
+  color: #14181c;
+  direction: rtl;
+  unicode-bidi: plaintext;
+  text-align: center;
+  -webkit-transform: translateZ(8px);
+  transform: translateZ(8px);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+@media screen and (max-width: 1024px) {
+  .activityOverlay .actPoem3d {
+    min-height: 0;
+    padding: 3vh 0 2vh;
+  }
+  .activityOverlay .actPoem3dInner {
+    padding: 3.4vh 5vw 3vh;
+  }
+  .activityOverlay .actPoem3dLine {
+    font-size: clamp(19px, 4.2vw, 30px);
+    line-height: 1.85;
+  }
+}
+
+/* Benchmark item: AI Mafia, click and hold */
+#app .container--work .projectWrapper.mafiaTrigger .mafiaHold {
+  display: block;
+  width: 46%;
+  height: 3px;
+  margin-top: 1.2vw;
+  background: rgba(20, 24, 28, 0.16);
+  overflow: hidden;
+}
+#app .container--work .projectWrapper.mafiaTrigger .mafiaHoldFill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #1f6fd0;
+  -webkit-transform: scaleX(0);
+  transform: scaleX(0);
+  -webkit-transform-origin: left center;
+  transform-origin: left center;
+  -webkit-transition: -webkit-transform 0.2s linear;
+  transition: transform 0.2s linear;
+}
+#app .container--work .projectWrapper.mafiaTrigger.is-holding .mafiaHoldFill {
+  -webkit-transform: scaleX(1);
+  transform: scaleX(1);
+  -webkit-transition: -webkit-transform 1s linear;
+  transition: transform 1s linear;
+}
+@media screen and (max-width: 1024px) {
+  #app .container--work .projectWrapper.mafiaTrigger .mafiaHold {
+    width: 60%;
+    height: 4px;
+    margin-top: 3vw;
+  }
+}
+
+/* AI Mafia overlay (reuses the activity overlay styles) */
+.mafiaRevealContainer {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 60;
+  background: #f4f1ea;
+  -webkit-clip-path: inset(50% 0 50% 0);
+  clip-path: inset(50% 0 50% 0);
+  opacity: 0;
+  pointer-events: none;
+  -webkit-transition: -webkit-clip-path 0.9s cubic-bezier(0.5, 0, 0, 1),
+    opacity 0.35s ease;
+  transition: clip-path 0.9s cubic-bezier(0.5, 0, 0, 1), opacity 0.35s ease;
+}
+.mafiaRevealContainer.is-open {
+  -webkit-clip-path: inset(0 0 0 0);
+  clip-path: inset(0 0 0 0);
+  opacity: 1;
+  pointer-events: auto;
+}
+.mafiaRevealContainer .mafiaOverlay {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  background: #f4f1ea;
+  color: #14181c;
+  font-family: "text";
+  cursor: default;
+}
+.mafiaOverlay .mafiaBody {
+  padding: 7vh 6vw 9vh;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+}
+.mafiaOverlay .mafiaKicker {
+  font-family: "title";
+  font-size: clamp(13px, 0.95vw, 18px);
+  letter-spacing: 0.3vw;
+  opacity: 0.62;
+  margin-bottom: 1.4vh;
+}
+.mafiaOverlay .mafiaTitle {
+  font-family: "title";
+  font-size: 7.2vw;
+  line-height: 0.95;
+  letter-spacing: 0.25vw;
+  margin-bottom: 2.4vh;
+}
+.mafiaOverlay .mafiaLead {
+  font-family: "text";
+  font-weight: 700;
+  font-size: clamp(18px, 1.32vw, 26px);
+  line-height: 1.6;
+  letter-spacing: 0.03em;
+  max-width: 72vw;
+  margin-bottom: 4vh;
+}
+.mafiaOverlay .mafiaRound {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: start;
+  -ms-flex-align: start;
+  align-items: flex-start;
+  gap: 4vw;
+}
+.mafiaOverlay .mafiaCol {
+  -webkit-box-flex: 1;
+  -ms-flex: 1 1 0;
+  flex: 1 1 0;
+  min-width: 0;
+}
+.mafiaOverlay .mafiaLabel {
+  font-family: "title";
+  font-size: clamp(13px, 0.95vw, 18px);
+  letter-spacing: 0.26vw;
+  opacity: 0.72;
+  padding-bottom: 1vh;
+  margin-bottom: 1.8vh;
+  border-bottom: 1px solid rgba(20, 24, 28, 0.18);
+}
+.mafiaOverlay .mafiaRules {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: mafia;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  gap: 1.8vh;
+}
+.mafiaOverlay .mafiaRules li {
+  position: relative;
+  padding-left: 3.4vw;
+  font-family: "text";
+  font-weight: 700;
+  font-size: clamp(17px, 1.2vw, 24px);
+  line-height: 1.55;
+  counter-increment: mafia;
+}
+.mafiaOverlay .mafiaRules li::before {
+  content: counter(mafia);
+  position: absolute;
+  left: 0;
+  top: 0.05em;
+  font-family: "title";
+  font-size: clamp(20px, 1.6vw, 32px);
+  line-height: 1;
+  color: #1f6fd0;
+}
+.mafiaOverlay .mafiaTimer {
+  margin-top: 4vh;
+}
+.mafiaOverlay .mafiaVerse {
+  -webkit-box-flex: 0;
+  -ms-flex: 0 1 44%;
+  flex: 0 1 44%;
+  min-width: 0;
+  text-align: center;
+}
+.mafiaOverlay .mafiaVerse img {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  max-height: 62vh;
+  -o-object-fit: contain;
+  object-fit: contain;
+  margin: 2vh auto 0;
+  border: 1px solid rgba(20, 24, 28, 0.2);
+  background: #f4f1ea;
+}
+@media screen and (max-width: 1024px) {
+  .mafiaOverlay .mafiaBody {
+    padding: 6vw 5vw 10vw;
+  }
+  .mafiaOverlay .mafiaTitle {
+    font-size: 13vw;
+    margin-bottom: 3.4vw;
+  }
+  .mafiaOverlay .mafiaLead {
+    max-width: 100%;
+    margin-bottom: 6vw;
+  }
+  .mafiaOverlay .mafiaRound {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    gap: 6vw;
+  }
+  .mafiaOverlay .mafiaVerse {
+    -webkit-box-flex: 0;
+    -ms-flex: none;
+    flex: none;
+    width: 100%;
+  }
+  .mafiaOverlay .mafiaVerse img {
+    max-width: 100%;
+    max-height: none;
+  }
+  .mafiaOverlay .mafiaRules li {
+    padding-left: 8vw;
+  }
+  .mafiaOverlay .mafiaTimer {
+    margin-top: 5vw;
+  }
+}
+
+/* Bigger, bolder text for the projector */
+#app .container--about .aboutWrapper--2 .aboutSection p {
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.7;
+}
+#app .container--about .aboutWrapper--3 .courseSection p {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.7;
+}
+#app .container--about .aboutWrapper--4 .skillsSection li {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.7;
+}
+#app .container--about .aboutWrapper--4 .skillsSection--3 li {
+  font-size: 15px;
+  line-height: 1.65;
+  font-weight: 700;
+}
+.softmaxBlock .softmaxExample {
+  font-size: clamp(16px, 1.08vw, 22px);
+  font-weight: 700;
+}
+.softmaxBlock .softmaxStepText {
+  font-size: clamp(16px, 1.08vw, 22px);
+  font-weight: 700;
+}
+.softmaxBlock .softmaxFormula {
+  font-size: clamp(16px, 1.06vw, 21px);
+  font-weight: 700;
+}
+.softmaxBlock .softmaxStepTitle {
+  font-size: clamp(15px, 1vw, 19px);
+}
+.workRevealContainer .workRevealWrapper .section--1 .revealCopy {
+  font-size: clamp(21px, 1.62vw, 28px);
+  font-weight: 700;
+  line-height: 1.62;
+}
+.workRevealContainer .workRevealWrapper .section--1 .revealCopy h3 {
+  font-size: clamp(20px, 1.4vw, 27px);
+}
+.workRevealContainer .workRevealWrapper .section--1 .revealCopy li {
+  margin-bottom: 0.62em;
+}
+.activityOverlay .actLead,
+.activityOverlay .actSubLine,
+.activityOverlay .actPoemGloss,
+.activityOverlay .actTask {
+  font-size: clamp(17px, 1.2vw, 24px);
+  font-weight: 700;
+}
+.activityOverlay .actCardEn {
+  font-size: clamp(14px, 0.98vw, 20px);
+  font-weight: 700;
+}
+.activityOverlay .actCardAr {
+  font-size: clamp(16px, 1.2vw, 24px);
+  font-weight: 700;
+}
+.activityOverlay .actCardVerse {
+  font-size: clamp(20px, 2vw, 38px);
+}
+@media screen and (max-width: 1024px) {
+  .activityOverlay .actLead,
+  .activityOverlay .actSubLine,
+  .activityOverlay .actPoemGloss,
+  .activityOverlay .actTask {
+    font-size: clamp(16px, 2.5vw, 22px);
+  }
+  .activityOverlay .actCardEn {
+    font-size: clamp(15px, 2.3vw, 21px);
+  }
+  .activityOverlay .actCardAr {
+    font-size: clamp(17px, 2.9vw, 27px);
+  }
+}
+
+/* ===== Workshop v4: spinning wheel, AI Mafia cards, Activity loading signatures ===== */
+
+/* Flat sticky bar: no backdrop blur on scroll (it is slow on weak GPUs) */
+.showreelRevealContainer .activityOverlay .actBar,
+.mafiaRevealContainer .activityOverlay .actBar {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: rgba(244, 241, 234, 0.97);
+}
+
+/* Activity intro: text on the left, spinning wheel on the right of the first section */
+.activityOverlay .actIntro {
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: row;
+  flex-direction: row;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: justify;
+  -ms-flex-pack: justify;
+  justify-content: space-between;
+  gap: 4vw;
+}
+.activityOverlay .actIntroText {
+  -webkit-box-flex: 1;
+  -ms-flex: 1 1 auto;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.activityOverlay .actWheel {
+  -webkit-box-flex: 0;
+  -ms-flex: 0 0 auto;
+  flex: 0 0 auto;
+  width: clamp(280px, 30vw, 480px);
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  gap: 1.4vh;
+  text-align: center;
+}
+.activityOverlay .actWheelKicker {
+  font-family: "title";
+  font-size: clamp(11px, 0.82vw, 16px);
+  letter-spacing: 0.24vw;
+  opacity: 0.7;
+}
+.showreelRevealContainer .activityOverlay .actWheelKicker span,
+.showreelRevealContainer .activityOverlay .actWheelName {
+  opacity: 1;
+  font-size: inherit;
+  letter-spacing: inherit;
+}
+.showreelRevealContainer .activityOverlay .actWheelGroup,
+.showreelRevealContainer .activityOverlay .actWheelNote {
+  opacity: 1;
+}
+/* Result names come in one by one after each spin */
+.showreelRevealContainer .activityOverlay .actWheelGroup,
+.activityOverlay .actWheelName {
+  -webkit-animation: actWheelIn 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: actWheelIn 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.activityOverlay .actWheelName {
+  display: inline-block;
+}
+.activityOverlay .actWheelName:not(:last-child)::after {
+  content: "\00a0\00b7";
+  opacity: 0.55;
+}
+@-webkit-keyframes actWheelIn {
+  from {
+    opacity: 0;
+    -webkit-transform: translateY(12px);
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    -webkit-transform: translateY(0);
+    transform: translateY(0);
+  }
+}
+@keyframes actWheelIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.activityOverlay .actWheelStage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+}
+.activityOverlay .actWheelStage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.activityOverlay .actWheelPointer {
+  position: absolute;
+  left: 50%;
+  top: -2px;
+  width: 0;
+  height: 0;
+  margin-left: -13px;
+  border-left: 13px solid transparent;
+  border-right: 13px solid transparent;
+  border-top: 24px solid #1f6fd0;
+  -webkit-filter: drop-shadow(0 2px 2px rgba(20, 24, 28, 0.35));
+  filter: drop-shadow(0 2px 2px rgba(20, 24, 28, 0.35));
+}
+.activityOverlay .actWheelSpin {
+  min-width: 9vw;
+  padding: 0.8vw 1.6vw;
+  font-size: clamp(12px, 0.8vw, 16px);
+}
+.activityOverlay .actWheelSpin:disabled {
+  opacity: 0.5;
+  cursor: default;
+  background: transparent;
+  color: #14181c;
+}
+.activityOverlay .actWheelResult {
+  min-height: 5.6em;
+  font-family: "text";
+  font-weight: 700;
+  font-size: clamp(14px, 0.95vw, 19px);
+  line-height: 1.5;
+}
+.activityOverlay .actWheelGroup {
+  display: block;
+  font-family: "title";
+  font-weight: 400;
+  font-size: clamp(13px, 0.92vw, 18px);
+  letter-spacing: 0.2vw;
+  color: #1f6fd0;
+  margin-bottom: 0.5vh;
+}
+.activityOverlay .actWheelNames {
+  display: block;
+  color: #14181c;
+}
+.activityOverlay .actWheelNote {
+  display: block;
+  margin-top: 0.5vh;
+  font-weight: 400;
+  font-size: 0.85em;
+  opacity: 0.7;
+}
+@media screen and (max-width: 1024px) {
+  .activityOverlay .actIntro {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    -webkit-box-align: start;
+    -ms-flex-align: start;
+    align-items: flex-start;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    gap: 5vw;
+  }
+  .activityOverlay .actWheel {
+    width: min(100%, 420px);
+    -ms-flex-item-align: center;
+    align-self: center;
+  }
+  .activityOverlay .actWheelSpin {
+    min-width: 0;
+    padding: 2.4vw 6vw;
+    font-size: clamp(13px, 2.2vw, 18px);
+  }
+  .activityOverlay .actWheelResult {
+    font-size: clamp(14px, 2.3vw, 20px);
+  }
+}
+
+/* AI Mafia: 4 translation cards, reveal button, AI card turns red and moves to the center */
+.mafiaOverlay .mafiaCardsHead {
+  margin-top: 4.5vh;
+}
+.mafiaOverlay .mafiaCards {
+  position: relative;
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.4vw;
+  -webkit-box-align: stretch;
+  -ms-flex-align: stretch;
+  align-items: stretch;
+  margin-top: 2vh;
+  -webkit-perspective: 1600px;
+  perspective: 1600px;
+}
+.mafiaOverlay .mafiaCard {
+  position: relative;
+  z-index: 1;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  min-height: 30vh;
+  -webkit-transform: translate(0, 0) scale(1);
+  transform: translate(0, 0) scale(1);
+  -webkit-transition: -webkit-transform 0.9s cubic-bezier(0.6, 0, 0.2, 1), opacity 0.5s ease;
+  transition: transform 0.9s cubic-bezier(0.6, 0, 0.2, 1), opacity 0.5s ease;
+}
+/* Both faces share one grid cell, so the card grows with the longest text. */
+.mafiaOverlay .mafiaCardInner {
+  position: relative;
+  width: 100%;
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  -webkit-box-flex: 1;
+  -ms-flex: 1 1 auto;
+  flex: 1 1 auto;
+  -webkit-transform-style: preserve-3d;
+  transform-style: preserve-3d;
+  -webkit-transition: -webkit-transform 0.85s cubic-bezier(0.5, 0, 0.2, 1);
+  transition: transform 0.85s cubic-bezier(0.5, 0, 0.2, 1);
+}
+.mafiaOverlay .mafiaCard.is-flipped .mafiaCardInner {
+  -webkit-transform: rotateY(180deg);
+  transform: rotateY(180deg);
+}
+.mafiaOverlay .mafiaCardFace {
+  position: relative;
+  -ms-grid-row: 1;
+  -ms-grid-column: 1;
+  grid-area: 1 / 1;
+  min-width: 0;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  padding: 1.4vw 1.3vw;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(20, 24, 28, 0.25);
+  background: -webkit-linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.92),
+    rgba(255, 255, 255, 0.55)
+  );
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.92),
+    rgba(255, 255, 255, 0.55)
+  );
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.mafiaOverlay .mafiaCardBack {
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  text-align: center;
+  -webkit-transform: rotateY(180deg);
+  transform: rotateY(180deg);
+  background: #e9e3d8;
+  border-color: rgba(20, 24, 28, 0.55);
+  -webkit-transition: background 0.45s ease, border-color 0.45s ease, color 0.45s ease, box-shadow 0.45s ease;
+  transition: background 0.45s ease, border-color 0.45s ease, color 0.45s ease, box-shadow 0.45s ease;
+}
+.mafiaOverlay .mafiaCardNo {
+  font-family: "title";
+  font-size: clamp(22px, 2vw, 40px);
+  line-height: 1;
+  color: #1f6fd0;
+  border-bottom: 1px solid rgba(20, 24, 28, 0.16);
+  padding-bottom: 1vh;
+  margin-bottom: 1.4vh;
+}
+.mafiaOverlay .mafiaCardText {
+  font-family: "text";
+  font-weight: 700;
+  font-size: clamp(14px, 0.95vw, 19px);
+  line-height: 1.55;
+}
+.mafiaOverlay .mafiaCardText p {
+  margin: 0 0 0.55em;
+}
+.mafiaOverlay .mafiaCardText p:last-child {
+  margin-bottom: 0;
+}
+.mafiaOverlay .mafiaVerdict {
+  font-family: "title";
+  font-size: clamp(26px, 2.6vw, 54px);
+  letter-spacing: 0.3vw;
+  line-height: 1;
+  color: #14181c;
+}
+.mafiaOverlay .mafiaCardBack .mafiaCardNo {
+  border: 0;
+  padding: 0;
+  margin: 0 0 1.6vh;
+  color: inherit;
+  opacity: 0.75;
+}
+.mafiaOverlay .mafiaCards.is-revealed .mafiaCard:not(.is-ai) {
+  opacity: 0.28;
+}
+.mafiaOverlay .mafiaCard.is-ai {
+  z-index: 5;
+}
+.mafiaOverlay .mafiaCard.is-ai .mafiaCardBack {
+  background: #c62828;
+  border-color: #8e1414;
+  color: #fff7f0;
+  -webkit-box-shadow: 0 26px 52px -18px rgba(198, 40, 40, 0.8);
+  box-shadow: 0 26px 52px -18px rgba(198, 40, 40, 0.8);
+}
+.mafiaOverlay .mafiaRevealRow {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  margin-top: 4vh;
+}
+.mafiaOverlay .mafiaRevealBtn {
+  font-size: clamp(13px, 0.9vw, 18px);
+  padding: 1vw 2vw;
+  min-width: 14vw;
+}
+.mafiaOverlay .mafiaRevealBtn:disabled {
+  opacity: 0.55;
+  cursor: default;
+  background: #14181c;
+  color: #f4f1ea;
+}
+@media screen and (max-width: 1024px) {
+  .mafiaOverlay .mafiaCards {
+    -ms-grid-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3.4vw;
+  }
+  .mafiaOverlay .mafiaCard {
+    min-height: 26vh;
+  }
+  .mafiaOverlay .mafiaCardFace {
+    padding: 4vw 3.6vw;
+  }
+  .mafiaOverlay .mafiaCardText {
+    font-size: clamp(14px, 2.1vw, 20px);
+  }
+  .mafiaOverlay .mafiaRevealBtn {
+    font-size: clamp(13px, 1.8vw, 18px);
+    padding: 2.4vw 5vw;
+    min-width: 0;
+  }
+}
+@media screen and (max-width: 767px) {
+  .mafiaOverlay .mafiaCards {
+    -ms-grid-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 5vw;
+  }
+  .mafiaOverlay .mafiaCard {
+    min-height: 26vh;
+  }
+  .mafiaOverlay .mafiaCardText {
+    font-size: clamp(15px, 3.6vw, 19px);
+  }
+  .mafiaOverlay .mafiaVerdict {
+    font-size: clamp(34px, 11vw, 60px);
   }
 }
