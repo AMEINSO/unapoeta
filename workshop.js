@@ -2,6 +2,31 @@
 (function () {
   "use strict";
 
+  /* True while a full-screen overlay (Activity or AI Mafia) covers the page. Checked at most 4 times a second. */
+  var overlayOn = (function () {
+    var t = -1e9,
+      on = false;
+    return function (now) {
+      if (now - t >= 250 || now < t) {
+        t = now;
+        on = false;
+        var sr = document.querySelector(".showreelRevealContainer");
+        if (sr) {
+          var cs = window.getComputedStyle(sr),
+            cp = cs.clipPath || cs.webkitClipPath || "none",
+            mm = cp.match(/(-?[\d.]+)%/);
+          if (parseFloat(cs.opacity) > 0.5 && (!mm || parseFloat(mm[1]) < 4))
+            on = true;
+        }
+        if (!on) {
+          var mf = document.querySelector(".mafiaRevealContainer");
+          if (mf && mf.classList.contains("is-open")) on = true;
+        }
+      }
+      return on;
+    };
+  })();
+
   /* ===================== Softmax 3D visualization ===================== */
   var cv = document.getElementById("softmaxCanvas");
   if (cv) {
@@ -461,8 +486,8 @@
     }
     var lastDraw = 0;
     function frame(now) {
-      /* Draw at most 30 times a second, and only when the canvas is on screen. */
-      if (seen && now - lastDraw >= 30) {
+      /* Draw at most 30 times a second, only when the canvas is on screen and no overlay covers it. */
+      if (seen && !overlayOn(now) && now - lastDraw >= 30) {
         lastDraw = now;
         draw(now);
       }
@@ -626,6 +651,8 @@
   if (closeBtn) {
     closeBtn.addEventListener("click", function () {
       if (overlay) overlay.scrollTop = 0;
+      var av = document.querySelectorAll(".activityOverlay video");
+      for (var i = 0; i < av.length; i++) av[i].pause();
       var v = document.querySelector(".showreelRevealContainer > video");
       if (v) v.click();
     });
@@ -1110,7 +1137,7 @@
       for (var n = 0; n < items.length; n++) {
         var it = items[n];
         if (check) {
-          var on = it.seen && isShown(it.el);
+          var on = it.seen && !overlayOn(now) && isShown(it.el);
           if (on) measure(it);
           it.active = on;
         }
@@ -1464,7 +1491,7 @@
         checkAt = now;
         shown = overlayShown();
       }
-      if (!shown || now - lastPaint < 32) {
+      if (!shown || overlayOn(now) || now - lastPaint < 32) {
         requestAnimationFrame(tilt);
         return;
       }
@@ -1553,6 +1580,8 @@
       clearHold();
       mafia.classList.remove("is-open");
       mafia.setAttribute("aria-hidden", "true");
+      var mv = mafia.querySelectorAll("video");
+      for (var i = 0; i < mv.length; i++) mv[i].pause();
       resetCards();
       var r = mafia.querySelector("[data-act-reset]");
       if (r) r.click();

@@ -4351,6 +4351,10 @@ body {
   display: block;
   width: 100%;
   height: 100%;
+  /* The spin only changes the rotation, so keep the wheel on its own GPU layer. */
+  will-change: transform;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
 }
 .activityOverlay .actWheelPointer {
   position: absolute;

@@ -41791,7 +41791,35 @@ case "stage4":
                 overwrite: !0,
               });
           }));
+      /* Skip the heavy 3D render while a full-screen overlay (Activity, AI Mafia) covers the page or the tab is hidden. Checked at most 4 times a second. */
+      var __ovT = -1e9,
+        __ovOff = !0;
+      function __heavyOff(now) {
+        if (now - __ovT >= 250 || now < __ovT) {
+          __ovT = now;
+          __ovOff = !!document.hidden;
+          if (!__ovOff) {
+            var sr = document.querySelector(".showreelRevealContainer");
+            if (sr) {
+              var cs = window.getComputedStyle(sr),
+                cp = cs.clipPath || cs.webkitClipPath || "none",
+                mm = cp.match(/(-?[\d.]+)%/);
+              if (parseFloat(cs.opacity) > 0.5 && (!mm || parseFloat(mm[1]) < 4))
+                __ovOff = !0;
+            }
+            if (!__ovOff) {
+              var mf = document.querySelector(".mafiaRevealContainer");
+              if (mf && mf.classList.contains("is-open")) __ovOff = !0;
+            }
+          }
+        }
+        return __ovOff;
+      }
       let sw = function () {
+        if (__heavyOff(performance.now())) {
+          window.requestAnimationFrame(sw);
+          return;
+        }
         /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
           navigator.userAgent
         ) ||
