@@ -3611,6 +3611,90 @@ body {
   }
 }
 
+/* Team names at the top of the hero */
+#app .container--home .teamNames {
+  position: absolute;
+  left: 0;
+  /* The hero is scaled 1.17 from its center, so 10.7vh lands at about 4vh
+     from the top of the screen. */
+  top: 10.7vh;
+  width: 100%;
+  z-index: 3;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  gap: 0.9vh;
+  padding: 0 4vw;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  text-align: center;
+  pointer-events: none;
+}
+#app .container--home .teamNames .teamNamesLabel {
+  font-family: "title";
+  font-size: clamp(10px, 0.95vw, 15px);
+  letter-spacing: 0.35vw;
+  color: #b86a00;
+}
+#app .container--home .teamNames .teamNamesList {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+  flex-wrap: wrap;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  -webkit-box-align: baseline;
+  -ms-flex-align: baseline;
+  align-items: baseline;
+  gap: 0.2vw 1vw;
+  max-width: 100%;
+  font-family: "text", Georgia, "Times New Roman", serif;
+  font-size: clamp(15px, 1.7vw, 27px);
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  color: #14181c;
+}
+#app .container--home .teamNames .teamName {
+  white-space: nowrap;
+}
+#app .container--home .teamNames .teamDot {
+  color: #1f6fd0;
+}
+@media screen and (max-width: 767px) {
+  #app .container--home .teamNames {
+    top: 11vh;
+    gap: 0.6vh;
+    padding: 0 6vw;
+  }
+  #app .container--home .teamNames .teamNamesLabel {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+  }
+  #app .container--home .teamNames .teamNamesList {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    font-size: clamp(15px, 4.4vw, 19px);
+    gap: 0;
+  }
+  #app .container--home .teamNames .teamDot {
+    display: none;
+  }
+}
+
 /* Signature loading screen: the team names write in ink during the Activity transition */
 .sigLoader {
   position: fixed;
